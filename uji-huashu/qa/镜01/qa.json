@@ -1,0 +1,29 @@
+{
+ "project": "/home/hatch/workspace/custom-skills/huashu-art-motion/scripts/engine",
+ "spec": "/home/hatch/workspace/vexy/uji-huashu/镜01.json",
+ "segments": [
+  {
+   "id": "uji-huashu",
+   "window_lt": [
+    0.0,
+    5.98
+   ],
+   "frames": 179,
+   "ms_mean": 2.5,
+   "ms_max": 33.4,
+   "ms_cold": 6,
+   "deterministic": true,
+   "det_maxdiff": 0,
+   "motion_pct": 0.54,
+   "motion_max": 10.33,
+   "still_pairs_pct": 61.8,
+   "spike_ratio": 206.7,
+   "spikes_at_lt": [],
+   "camera_events_lt": [],
+   "framing": [],
+   "text_tracked": 5333
+  }
+ ],
+ "transitions": [],
+ "page_errors": []
+}

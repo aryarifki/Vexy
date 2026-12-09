@@ -1,0 +1,32 @@
+{
+  "id": "timeline-rail",
+  "num": "28",
+  "name": "Timeline Rail",
+  "family": "Data",
+  "canvas": "1280x720",
+  "tall": false,
+  "lib": true,
+  "look": "A deep green page with a cream vertical rail: glowing year nodes, cream event cards with a big gold year and a small drawn icon, and a running year odometer in the corner, as the camera scrolls down through time.",
+  "how": "The camera scrolls down the rail like a feed. As it reaches each year the node lights up, the odometer rolls to that year and the card drops in with its icon. The last card is the present, and the takeaway closes the story.",
+  "fonts": "Archivo Black, Space Grotesk (700), Inter (600 and 700)",
+  "demo": "The phone in 150 years",
+  "replace": "TL, EVENTS (year, text, icon painter), the scroll keys, the headline, the takeaway and scoreSound()",
+  "keep": "the long content layer with the rail, nodes and cards, the scroll camera, the drop-in card motion, the year odometer, the icon painter approach (small flat icons in the page colour), wordLine() and grain()",
+  "sizes": "keep years at 52 px or more, card text at 26 px or more and the headline at 64 px or more",
+  "voLine": "The camera reaches each card and its year as the year is said; the card text lands on the event.",
+  "full": "- Full mix (no voiceover): a ticking pad, a soft whoosh for each scroll, a tick for the odometer and a chime per card.",
+  "voMix": "- Voiceover mix: the player calls SFX.live with { voiceover: true } once narration is loaded. Mark ticks and chimes soft: true.",
+  "sheet": [
+    "One long vertical page (a content layer taller than the screen) in deep green (#0f2a24) with a cream rail (#e8dcc0) down the left. The camera scrolls down it; no cuts.",
+    "Each event is a cream card (#f3ead7) with rounded corners, a big gold year (#e8b04b) in Space Grotesk, one short line of text and a small flat icon drawn in code in the page colour.",
+    "The current node glows gold; past nodes stay filled, future nodes stay hollow.",
+    "A year odometer in the top-right rolls between events (digits slide), always showing the year the camera is at.",
+    "Use real dates and real firsts; keep each card to one line of fact.",
+    "Pace: about 2 seconds per card, including the scroll."
+  ],
+  "sound": [
+    "Bed: a warm pad with a soft clock-like pulse.",
+    "Map events to the kit: each scroll gets a soft \"whoosh\"; the odometer gets fast ticks while it rolls; each card gets a soft thud as it lands and a chime; the takeaway gets an open chord."
+  ],
+  "catatan_porting": "Diporting dari 720x1280: rel vertikal -> horizontal, kartu di atas rel. Lihat porting.py."
+}
