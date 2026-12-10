@@ -2,7 +2,7 @@
 
 Sumber: clone `aryarifki/Vexy-Skills` (ekstrak nafay3d.com, atribusi Nafay 3D wajib dipertahankan) di `~/workspace/vexy/audit-vexy-skills/`.
 
-**Mesin render resmi sejak 10 Desember 2026: HyperFrames 0.10.29** lewat pipa `studio/hf/` (keputusan Adryan; harness lama `studio/harness/render.py` DIPENSIUNKAN sebagai mesin render — yang tetap hidup darinya hanya `gabung.py` dan `vendor/`). **Ke-62 gaya tanpa pengecualian sudah terporting dan lolos uji asap di pipa ini** — bukti lengkap di `studio/hf/TABEL-UJI-ASAP-62.md`. Kolom Pratinjau menautkan contoh hasil render tiap gaya di folder `previews/` (root repo), sehingga registri ini berfungsi sebagai galeri. Status penerbitan pratinjau: berkas ke-62 gaya sudah disiapkan dan terverifikasi lokal (124 berkas, 106 MB); penerbitan binernya ke repo lewat jalur git relai deb-arya adalah langkah terpisah dari penerbitan teks ini (lihat catatan di `studio/hf/TABEL-UJI-ASAP-62.md`).
+**Mesin render resmi sejak 10 Desember 2026: HyperFrames 0.10.29** lewat pipa `studio/hf/` (keputusan Adryan; harness lama `studio/harness/render.py` DIPENSIUNKAN sebagai mesin render — yang tetap hidup darinya hanya `gabung.py` dan `vendor/`). **Ke-62 gaya tanpa pengecualian sudah terporting dan lolos uji asap di pipa ini** — bukti lengkap di `studio/hf/TABEL-UJI-ASAP-62.md`. Kolom Pratinjau menautkan contoh hasil render tiap gaya di folder `previews/` (root repo), sehingga registri ini berfungsi sebagai galeri. Status penerbitan pratinjau: **terbit** — 124 berkas (106 MB) di folder `previews/` root repo, commit `94b85767a547b47f7f76fa855adfafae5d46d097`, terverifikasi unduh-ulang dengan hash cocok (lihat `studio/hf/TABEL-UJI-ASAP-62.md`).
 
 Pola panggilan umum (dari folder `studio/hf/`):
 
@@ -84,7 +84,7 @@ Catatan:
 - **Vertikal ke 16:9**: gaya vertikal dirender pada aspek bawaannya; untuk panggung 1920×1080 gunakan varian `bangun.py <NN> --panggung '<warna latar gaya>'` (canvas diskalakan CSS ke tinggi 1080, dipusatkan). Porting tata letak penuh gaya 28 dari era harness tetap tersedia di `studio/gaya-port/28-timeline-rail-landscape/` sebagai acuan.
 - **BERAT-3D tetap lambat**: gaya K3 dirender WebGL lewat SwiftShader tanpa GPU di kedua mesin; jadwalkan sebagai render latar, bukan interaktif.
 - **Footage (K4)**: jalur A-roll terbukti berjalan deterministik di HyperFrames (klip pada trek video + canvas mode OVERLAY; dua render = 300/300 frame identik pada gaya 06). Gaya 48–55 dan 57 adalah lapisan overlay di atas footage, dan 38–47 format pendek vertikal; semuanya tetap terdaftar dan berjalan, tetapi bukan mesin cerita format panjang.
-- **Pratinjau**: `previews/gaya-NN.mp4` adalah potongan uji asap gaya itu (K1/K4 detik [0,10), K2/K3 detik [0,6), aspek bawaan) dan `previews/gaya-NN.jpg` satu frame representatif dari potongan yang sama. Berkas-berkas ini disiapkan dari keluaran uji asap dan diterbitkan lewat jalur git biner (bukan push-files).
+- **Pratinjau**: `previews/gaya-NN.mp4` adalah potongan uji asap gaya itu (K1/K4 detik [0,10), K2/K3 detik [0,6), aspek bawaan) dan `previews/gaya-NN.jpg` satu frame representatif dari potongan yang sama. Berkas-berkas ini dibuat dari keluaran uji asap dan diterbitkan lewat jalur git biner via Git Data API dari relai deb-arya (bukan push-files).
 
 ## Gaya yang sudah diporting ke 16:9 (era harness, arsip)
 
