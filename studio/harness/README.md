@@ -22,6 +22,39 @@ setiap gaya adalah berkas HTML mandiri dengan mesin yang sama
 - Audio selalu ikut: skor SFX gaya dirender offline pada timeline yang sama
   dengan gambar, lalu di-mux sebagai AAC. `--tanpa-audio` untuk mematikan.
 
+## Mode chunk + gabung (render panjang per potongan)
+
+Render utuh yang panjang bisa dipecah menjadi chunk pada batas waktu
+global mana pun, lalu dirangkai kembali dengan `gabung.py`:
+
+```bash
+# chunk [0, 20.8) dari timeline 62,4 detik, 624 frame pada 30 fps
+~/.local/bin/uv run --with playwright python ~/workspace/vexy/studio/harness/render.py \
+    --gaya <folder-gaya> --keluar chunk1.mp4 --mulai 0 --sampai 20.8 --fps 30
+
+# rangkai (urut sesuai waktu)
+python3 ~/workspace/vexy/studio/harness/gabung.py \
+    --masuk chunk1.mp4 chunk2.mp4 chunk3.mp4 --keluar final.mp4
+```
+
+- `--mulai A --sampai B` (keduanya wajib bersamaan) merender hanya frame
+  untuk t global dalam `[A, B)`: jumlah frame `round((B-A)*fps)`, frame
+  ke-i memakai `t = A + i/fps`. `--durasi` diabaikan dalam mode ini.
+  Validasi: `0 <= A < B <= DURATION` gaya; di luar itu render berhenti
+  dengan pesan jelas.
+- Audio chunk: `SFX.render` selalu merender skor dari t=0, jadi harness
+  merender sepanjang `B` lalu **mengiris jendela `[A, B)` pada level frame
+  sampel WAV** (48000 Hz stereo; lewati `A*48000` frame sampel). Hasilnya
+  audio chunk persis melanjutkan chunk sebelumnya pada sampel yang sama.
+- `gabung.py` menyambung dengan ffmpeg concat demuxer: video stream-copy
+  (parameter semua chunk — codec/resolusi/fps — diperiksa dulu; beda =
+  gagal jelas), **audio selalu di-encode ulang ke AAC** (stream-copy AAC
+  meninggalkan priming samples yang membuat drift; pelajaran render
+  Kaggle Wealthnest). Sesudah menyambung, `gabung.py` memverifikasi via
+  ffprobe: total frame video hasil = jumlah frame semua chunk dan durasi
+  hasil dalam ±0,1 detik dari jumlah durasi chunk; exit non-nol bila
+  tidak cocok.
+
 ## Cara kerja (mengapa rendernya reproduksibel)
 
 1. Folder gaya disajikan lewat HTTP lokal; Playwright (Chromium headless dari

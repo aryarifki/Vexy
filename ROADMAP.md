@@ -1,7 +1,7 @@
 # Roadmap Vexy
 
 Lima fase pembangunan studio video panjang YouTube 16:9 (dokumenter, cerita,
-dongeng, film). Status diperbarui terakhir: **10 Desember 2026, 01:37 WIB**.
+dongeng, film). Status diperbarui terakhir: **10 Desember 2026, 10:45 WIB**.
 
 ## Fase 0 — Fondasi dan rumah baru · SELESAI
 
@@ -29,7 +29,12 @@ dongeng, film). Status diperbarui terakhir: **10 Desember 2026, 01:37 WIB**.
   Vexy-Skills sebagai skill keenam, commit `9632424`, terverifikasi
   `verify_repo.py` lulus, dan terpasang aktif untuk perencanaan kanal.
 
-## Fase 2 — Arsitektur pipa panjang · BERJALAN
+## Fase 2 — Arsitektur pipa panjang · SELESAI DIBANGUN, MENUNGGU UJI PILOT
+
+Inti fase ini dikerjakan 10 Desember 2026 atas perintah pemilik ("Mulai
+Fase 2 sekarang"): empat dokumen desain tertulis, mode chunk harness
+dibangun dan dibuktikan dengan render nyata. Yang tersisa dari fase ini
+bukan lagi pembangunan, melainkan pembuktian di pilot Fase 3.
 
 Sudah terbukti:
 
@@ -51,19 +56,44 @@ Sudah terbukti:
 - **Registri 62 gaya selesai** (`studio/REGISTRI-GAYA.md`): 7 SIAP RENDER ·
   41 PERLU PORTING (bisa dipakai hari ini lewat mode panggung) · 14 BERAT-3D
   (SwiftShader, lambat).
-- **Kru agy disetujui sebagai kru pendiri Vexy** dengan izin akses tanpa
-  batas dari pemilik. Pemberlakuan teknis izin itu ke semua profil agy
-  **terhenti di tengah** atas perintah berhenti pemilik dan menunggu
-  perintah lanjut darinya.
+- **Empat dokumen desain Fase 2 tertulis** (`docs/fase2/`):
+  `SPESIFIKASI-FORMAT-PANJANG.md` (master 1920×1080 30fps, model bab
+  60–120 dtk dan segmen 15–45 dtk, kesinambungan antaradegan/antarbab,
+  aturan audio dan kemasan jujur), `PROSEDUR-VO-FORMAT-PANJANG.md`
+  (adaptasi prosedur VO Wealthnest per segmen: batch 4 take, gerbang SPS
+  dengan ambang yang sama persis, verifikasi dua lapis per segmen,
+  pengulangan hanya segmen gagal), `ARSITEKTUR-RENDER.md` (kontrak mode
+  chunk, gabung, paralel, manifes render, model biaya/waktu),
+  `QC-FORMAT-PANJANG.md` (sapu teks dua tingkat, paham bisu per bab,
+  offset A/V per sambungan, gerbang G1–G16 yang bisa dieksekusi).
+- **Mode chunk harness dibangun dan terbukti** (`studio/harness/render.py`
+  + `gabung.py`): argumen `--mulai/--sampai` merender rentang [mulai,
+  sampai) pada timeline gaya dengan audio diiris dari satu render skor
+  penuh; `gabung.py` menyambung chunk dengan video stream-copy dan audio
+  **wajib re-encode AAC** (pelajaran priming drift), lalu memverifikasi
+  total frame dan durasi. Bukti nyata: gaya 02 diskalakan ×3 menjadi
+  62,4 detik, dirender sebagai 3 chunk × 624 frame, digabung menjadi
+  1.872 frame; kedua sambungan **bit-exact** (MD5 frame batas identik),
+  freezedetect 0 kejadian, audio sambungan kontinu tanpa hening ≥0,2 dtk
+  dan tanpa klik; regresi mode lama lulus (spesifikasi keluaran identik
+  dengan bukti render sebelum mode chunk ada). Mode lama tidak berubah
+  perilaku.
+- **Kru agy** sudah memegang akses ke semua proyek pemilik (diberlakukan
+  dan dibuktikan per profil pada uji penuh Wealthnest 10 Des 2026).
 
-Masih terbuka di fase ini:
+Baru desain, menunggu pembuktian pilot:
 
-- Strategi VO format panjang: narasi per adegan dengan gerbang SPS per
-  segmen (warisan prosedur Wealthnest yang terkunci) — belum diuji pada
-  video panjang.
+- Prosedur VO format panjang baru tertulis; belum pernah dijalankan pada
+  video panjang sungguhan. Pilot adalah uji pertamanya, termasuk validasi
+  ulang konstanta lantai penutup 5,30 SPS pada penutup video panjang.
+- Model biaya/waktu di `ARSITEKTUR-RENDER.md` sengaja dikosongkan;
+  angkanya diisi dari pengukuran pilot, bukan karangan.
+- Render chunk paralel (pekerja Kaggle per chunk) baru desain; yang
+  terbukti lokal berurutan. Keluaran Kaggle visual-identik, bukan
+  bit-identik.
 - Lapisan laporan Bahasa Indonesia untuk keluaran gerbang huashu yang
-  berbahasa Mandarin.
-- Porting tata letak 41 gaya vertikal ke 16:9 penuh, per gaya sesuai
+  berbahasa Mandarin belum dibangun.
+- Porting tata letak 41 gaya vertikal ke 16:9 penuh tetap per gaya sesuai
   kebutuhan produksi (jalur portingnya sudah terbukti pada gaya 28).
 
 ## Fase 3 — Pilot dokumenter · BELUM DIMULAI

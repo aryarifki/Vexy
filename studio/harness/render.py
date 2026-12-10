@@ -17,6 +17,11 @@ Mode:
              gaya bawaan landscape = 1280x720 persis).
   panggung — tangkap canvas bawaan lalu tempatkan utuh di atas panggung
              1280x720 berwarna (untuk gaya vertikal yang belum diporting).
+
+Mode chunk: --mulai A --sampai B merender hanya frame untuk t global
+[A, B) — frame ke-i memakai t = A + i/fps, audio skor dirender dari 0
+sepanjang B lalu diiris pada level sampel — untuk dirangkai kembali
+menjadi satu MP4 utuh dengan gabung.py.
 """
 import argparse, base64, functools, http.server, json, re, socketserver
 import struct, subprocess, sys, threading, wave
@@ -54,7 +59,14 @@ def main() -> int:
     ap.add_argument("--mode", choices=["kanvas", "panggung"], default="kanvas")
     ap.add_argument("--warna-panggung", default="#101014")
     ap.add_argument("--tanpa-audio", action="store_true")
+    ap.add_argument("--mulai", type=float, default=None,
+                    help="mode chunk: awal jendela waktu global (detik)")
+    ap.add_argument("--sampai", type=float, default=None,
+                    help="mode chunk: akhir jendela waktu global (detik, eksklusif)")
     a = ap.parse_args()
+    if (a.mulai is None) != (a.sampai is None):
+        print("--mulai dan --sampai harus diberikan bersamaan", file=sys.stderr)
+        return 2
 
     gaya = Path(a.gaya).resolve()
     html = gaya if gaya.is_file() else gaya / "source.html"
@@ -114,12 +126,26 @@ def main() -> int:
             page.goto(url)
             page.wait_for_function("window.__ready === true", timeout=60000)
             dur_total = page.evaluate("window.DURATION")
-            dur = a.durasi or min(dur_total, 6.0)
-            dur = min(dur, dur_total)
+            chunk = a.mulai is not None
+            if chunk:
+                if not 0 <= a.mulai < a.sampai <= dur_total + 1e-6:
+                    print(f"RENTANG CHUNK TIDAK VALID: mulai={a.mulai} "
+                          f"sampai={a.sampai} DURATION={dur_total}",
+                          file=sys.stderr)
+                    return 2
+                # audio dirender dari t=0 sepanjang `sampai`, lalu diiris
+                dur = a.sampai
+            else:
+                dur = a.durasi or min(dur_total, 6.0)
+                dur = min(dur, dur_total)
             ukuran = page.evaluate(
                 "({w: document.getElementById('stage').width,"
                 " h: document.getElementById('stage').height})")
             print(f"DURATION={dur_total} render={dur}s canvas={ukuran}")
+            if chunk:
+                print(f"CHUNK: [{a.mulai}, {a.sampai}) "
+                      f"frame={round((a.sampai - a.mulai) * a.fps)} "
+                      f"fps={a.fps}")
 
             # --- audio offline (skor yang sama dengan gambar) ---
             wav_path = None
@@ -136,7 +162,15 @@ def main() -> int:
                       return btoa(s);
                     }""", dur)
                 wav_path = Path(a.keluar).with_suffix(".wav")
-                tulis_wav(wav_path, base64.b64decode(b64), 48000)
+                mentah = base64.b64decode(b64)
+                if chunk:
+                    # SFX.render selalu mulai dari t=0: iris jendela
+                    # [mulai, sampai) pada level frame sampel stereo
+                    # float32 (2 kanal x 4 byte = 8 byte per frame sampel).
+                    lewati = int(round(a.mulai * 48000)) * 8
+                    ambil = int(round((a.sampai - a.mulai) * 48000)) * 8
+                    mentah = mentah[lewati:lewati + ambil]
+                tulis_wav(wav_path, mentah, 48000)
 
             # --- frame per frame ke pipa ffmpeg ---
             keluar = Path(a.keluar)
@@ -159,9 +193,14 @@ def main() -> int:
             log_ff = open(keluar.with_suffix(".ffmpeg.log"), "wb")
             proc = subprocess.Popen(cmd, stdin=subprocess.PIPE,
                                     stdout=subprocess.DEVNULL, stderr=log_ff)
-            n = int(dur * a.fps)
+            if chunk:
+                n = round((a.sampai - a.mulai) * a.fps)
+                t_awal = a.mulai
+            else:
+                n = int(dur * a.fps)
+                t_awal = 0.0
             for i in range(n):
-                t = i / a.fps
+                t = t_awal + i / a.fps
                 page.evaluate("(t) => window.seek(t)", t)
                 data = page.evaluate(
                     "document.getElementById('stage')"
