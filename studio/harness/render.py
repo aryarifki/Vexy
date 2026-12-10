@@ -22,6 +22,13 @@ Mode chunk: --mulai A --sampai B merender hanya frame untuk t global
 [A, B) — frame ke-i memakai t = A + i/fps, audio skor dirender dari 0
 sepanjang B lalu diiris pada level sampel — untuk dirangkai kembali
 menjadi satu MP4 utuh dengan gabung.py.
+
+Opsi skala (aditif, 2026-12-10, Bukti Master 1080p Fase 2): --skala F
+menambahkan filter `scale=...:flags=lanczos` ke pipa ffmpeg sehingga
+keluaran diskalakan F kali ukuran kanvas (mis. --skala 1.5 mengubah
+1280x720 menjadi 1920x1080, Jalan A di SPESIFIKASI-FORMAT-PANJANG.md
+§1.1). Tanpa opsi ini (bawaan 1.0) tidak ada filter skala yang
+ditambahkan dan perilaku keluaran persis seperti sebelumnya.
 """
 import argparse, base64, functools, http.server, json, re, socketserver
 import struct, subprocess, sys, threading, wave
@@ -58,6 +65,10 @@ def main() -> int:
     ap.add_argument("--fps", type=int, default=30)
     ap.add_argument("--mode", choices=["kanvas", "panggung"], default="kanvas")
     ap.add_argument("--warna-panggung", default="#101014")
+    ap.add_argument("--skala", type=float, default=1.0,
+                    help="faktor skala keluaran ffmpeg (lanczos); bawaan "
+                         "1.0 = tanpa filter skala, perilaku lama persis. "
+                         "Contoh: 1.5 untuk 1280x720 -> 1920x1080")
     ap.add_argument("--tanpa-audio", action="store_true")
     ap.add_argument("--mulai", type=float, default=None,
                     help="mode chunk: awal jendela waktu global (detik)")
@@ -66,6 +77,9 @@ def main() -> int:
     a = ap.parse_args()
     if (a.mulai is None) != (a.sampai is None):
         print("--mulai dan --sampai harus diberikan bersamaan", file=sys.stderr)
+        return 2
+    if not a.skala > 0:
+        print("--skala harus > 0", file=sys.stderr)
         return 2
 
     gaya = Path(a.gaya).resolve()
@@ -176,11 +190,28 @@ def main() -> int:
             keluar = Path(a.keluar)
             keluar.parent.mkdir(parents=True, exist_ok=True)
             vf = []
+            rantai_vf = []
             if a.mode == "panggung":
                 warna = a.warna_panggung.replace("#", "0x")
-                vf = ["-vf", (f"scale=w=1280:h=720:"
-                              "force_original_aspect_ratio=decrease,"
-                              f"pad=1280:720:(ow-iw)/2:(oh-ih)/2:color={warna}")]
+                rantai_vf.append(
+                    f"scale=w=1280:h=720:"
+                    "force_original_aspect_ratio=decrease,"
+                    f"pad=1280:720:(ow-iw)/2:(oh-ih)/2:color={warna}")
+                dasar_w, dasar_h = 1280, 720
+            else:
+                dasar_w, dasar_h = int(ukuran["w"]), int(ukuran["h"])
+            if a.skala != 1.0:
+                # Dimensi keluaran harus genap untuk yuv420p/libx264.
+                out_w = int(round(dasar_w * a.skala))
+                out_h = int(round(dasar_h * a.skala))
+                out_w -= out_w % 2
+                out_h -= out_h % 2
+                rantai_vf.append(
+                    f"scale=w={out_w}:h={out_h}:flags=lanczos")
+                print(f"SKALA: {a.skala}x {dasar_w}x{dasar_h} "
+                      f"-> {out_w}x{out_h} (lanczos)")
+            if rantai_vf:
+                vf = ["-vf", ",".join(rantai_vf)]
             cmd = ["ffmpeg", "-y", "-f", "image2pipe", "-framerate",
                    str(a.fps), "-i", "-"]
             if wav_path:

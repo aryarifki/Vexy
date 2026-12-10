@@ -1,7 +1,7 @@
 # Roadmap Vexy
 
 Lima fase pembangunan studio video panjang YouTube 16:9 (dokumenter, cerita,
-dongeng, film). Status diperbarui terakhir: **10 Desember 2026, 10:45 WIB**.
+dongeng, film). Status diperbarui terakhir: **10 Desember 2026, 11:40 WIB**.
 
 ## Fase 0 — Fondasi dan rumah baru · SELESAI
 
@@ -81,18 +81,59 @@ Sudah terbukti:
 - **Kru agy** sudah memegang akses ke semua proyek pemilik (diberlakukan
   dan dibuktikan per profil pada uji penuh Wealthnest 10 Des 2026).
 
-Baru desain, menunggu pembuktian pilot:
+Babak bukti kedua (10 Desember 2026, atas perintah pemilik "lanjutkan
+pekerjaan roadmap fase 2") menutup sebagian besar utang bukti babak
+pertama:
 
-- Prosedur VO format panjang baru tertulis; belum pernah dijalankan pada
-  video panjang sungguhan. Pilot adalah uji pertamanya, termasuk validasi
-  ulang konstanta lantai penutup 5,30 SPS pada penutup video panjang.
-- Model biaya/waktu di `ARSITEKTUR-RENDER.md` sengaja dikosongkan;
-  angkanya diisi dari pengukuran pilot, bukan karangan.
-- Render chunk paralel (pekerja Kaggle per chunk) baru desain; yang
-  terbukti lokal berurutan. Keluaran Kaggle visual-identik, bukan
-  bit-identik.
-- Lapisan laporan Bahasa Indonesia untuk keluaran gerbang huashu yang
-  berbahasa Mandarin belum dibangun.
+- **Master 1920×1080 terbukti di jalur harness.** Opsi `--skala 1.5`
+  (Jalan A spesifikasi) dibangun aditif di `render.py` dan dibuktikan:
+  chunk gaya 02 [0, 20,8) terender 1920×1080, 624 frame, 30 fps,
+  20,800 dtk; frame diperiksa visual tajam dan identik komposisinya
+  dengan acuan 720p; regresi tanpa skala tidak berubah. Waktu terukur
+  339,91 dtk per chunk 20,8 dtk (±1,9× dari 720p). Artefak:
+  `docs/fase2/` + bukti lokal `bukti-1080p/`.
+- **Prosedur VO format panjang terbukti ujung-ke-ujung pada skala
+  kecil.** Naskah boneka dokumenter 3 segmen / 2 bab dijalankan persis
+  dokumennya: ketiga segmen lulus batch pertama (drift −7,0% / −3,6% /
+  +0,6%; penutup 5,79 / 5,85 / 6,16 SPS; sambungan +5,2% dan −1,0%),
+  WAV rakitan 76,365 dtk dengan jeda terukur persis 0,500 dtk (batas
+  segmen) dan 0,850 dtk (batas bab). Waktu nyata per segmen 302,2 /
+  87,6 / 61,7 dtk — penggerak biaya adalah jumlah kandidat verifikasi,
+  bukan panjang segmen. Kejadian cacat dicatat apa adanya: satu take
+  menyuarakan blok gaya dan lolos saring SPS (tertangkap lapisan
+  verifikasi), satu take gugur di lantai absolut 5,17 SPS. Artefak:
+  bukti lokal `bukti-vo/`.
+- **Model biaya/waktu tidak lagi kosong.** Tabel di
+  `ARSITEKTUR-RENDER.md` §6 kini memuat angka terukur bertanda sumber
+  (laju render 720p ±8,7 dan 1080p 16,34 dtk render per dtk video,
+  overhead gabung 16,5 dtk, waktu VO per segmen). Sel yang hanya bisa
+  diukur pilot utuh tetap ditandai menunggu pilot.
+- **Lapisan laporan Bahasa Indonesia untuk huashu selesai dibangun**
+  (`docs/fase2/LAPORAN-HUASHU-ID.md`): templat catatan pengiriman per
+  gerbang, bagian khusus stempel kuning dengan 4 alasan kuning nyata
+  dokumenter data, glosarium 105 entri Mandarin→Indonesia dari keluaran
+  nyata, dan contoh terisi penuh.
+- **Render paralel Kaggle jalur HTML: HASIL NEGATIF di platform.**
+  Tiga pendekatan dicoba (dataset+kernel pola Wealthnest; semat base64;
+  kernel pembawa + `kernel_sources`): dataset tidak terbaca (403 pada
+  status), notebook besar ditolak (400), dan 5 kernel berstatus QUEUED
+  ±75 menit tanpa pernah dieksekusi. Harness-nya sendiri **tidak**
+  terbukti gagal — eksekusi tidak pernah dimulai. Kernel dibiarkan
+  ter-push dan polling ditinggal berjalan untuk dipanen putaran
+  berikutnya. Artefak: bukti lokal `bukti-kaggle/`.
+
+Baru desain / belum terbukti, menunggu pembuktian pilot:
+
+- Prosedur VO belum pernah dijalankan pada video panjang sungguhan
+  10–30 segmen; pendengaran timbre manusia pada cek sambungan belum
+  dilakukan; validasi ulang konstanta lantai penutup 5,30 SPS pada
+  penutup video panjang menunggu kasus nyata dari pilot.
+- Render chunk paralel Kaggle belum terbukti (hasil negatif platform di
+  atas); yang terukur hanya lokal berurutan. Keluaran Kaggle
+  Wealthnest terbukti visual-identik, bukan bit-identik.
+- Gerbang QC G1–G3, G6, G7, G10–G12, G14 belum pernah dijalankan —
+  semuanya membutuhkan video pilot utuh. G4/G16 menunggu jalur Kaggle
+  atau pilot.
 - Porting tata letak 41 gaya vertikal ke 16:9 penuh tetap per gaya sesuai
   kebutuhan produksi (jalur portingnya sudah terbukti pada gaya 28).
 

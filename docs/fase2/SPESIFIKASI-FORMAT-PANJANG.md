@@ -21,7 +21,7 @@ Vexy adalah studio video panjang YouTube 16:9 (dokumenter, cerita, dongeng, film
 
 ### 1.1 Keputusan skala render 1080p
 
-**BARU DESAIN (keputusan desain, menunggu pilot).** Gaya bawaan harness studio dirancang pada kanvas 1280×720. Master Fase 2 adalah 1920×1080. Dua jalan yang sah, dipilih per gaya dan dicatat di manifes render:
+**Jalan A SUDAH TERBUKTI** (babak bukti kedua Fase 2, 10 Desember 2026: opsi `--skala 1.5` pada harness menghasilkan chunk 1920×1080/624 frame/20,800 dtk dengan teks tajam pada pemeriksaan visual — lihat ARSITEKTUR-RENDER.md §2.5 dan §6). **Jalan B masih desain.** Gaya bawaan harness studio dirancang pada kanvas 1280×720. Master Fase 2 adalah 1920×1080. Dua jalan yang sah, dipilih per gaya dan dicatat di manifes render:
 
 | Jalan | Cara | Kapan dipakai |
 |---|---|---|

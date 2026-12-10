@@ -104,6 +104,16 @@ Status tiap gerbang dicatat **LULUS / GAGAL** oleh pilot pada daftar ini. Gerban
 
 Catatan ambang yang merupakan **BARU DESAIN** dan wajib ditinjau dari data pilot: toleransi offset 40 ms (G4) dan ambang keheningan sambungan 200 ms (G5). Keduanya ditetapkan konservatif sebelum ada data format panjang; pilot mencatat nilai nyata setiap sambungan agar ambang berikutnya berbasis ukur.
 
+## 9. Catatan Hasil Bukti Fase 2 (babak kedua, 10 Desember 2026)
+
+Bukti-bukti parsial yang menyentuh gerbang dokumen ini, dicatat agar pilot tidak mengulang pengukuran yang sudah ada:
+
+1. **G15 (parameter master) terbukti pada tingkat chunk**: chunk gaya 02 `--skala 1.5` terverifikasi ffprobe 1920×1080, 30 fps, H.264 + AAC, 624 frame / 20,800 dtk (`bukti-1080p/`). G15 pada berkas akhir video utuh tetap jatah pilot.
+2. **G5/G8/G9 terbukti pada gabungan lokal babak pertama**: hasil gabung 3 chunk 1.872 frame persis, audio AAC re-encode, tidak ada hening ≥0,2 dtk dan tidak ada klik di kedua sambungan; pengukuran ulang overhead gabung 16,5 dtk (ARSITEKTUR-RENDER.md §6.2).
+3. **G13 terbukti pada skala kecil**: prosedur VO dijalankan ujung-ke-ujung pada 3 segmen boneka — semua lulus gerbang SPS dan verifikasi dua lapis, selisih laju sambungan +5,2% dan −1,0%, SPS penutup tercatat 6,16 absolut / +9,9% relatif (`bukti-vo/LAPORAN-BUKTI-VO.md`). Bagian G13 yang belum terbukti: pendengaran timbre manusia pada cek sambungan.
+4. **G16 belum terbukti**: percobaan chunk Kaggle jalur HTML berakhir negatif di platform (kernel QUEUED ±75 menit, dataset 403) — bukan gagal gerbang, melainkan tidak pernah dieksekusi (`bukti-kaggle/CATATAN-BUKTI-KAGGLE.md`). G4 (offset A/V per sambungan pada gabungan lintas mesin) ikut menunggu jalur itu atau pilot.
+5. **G1–G3, G6, G7, G10–G12, G14 tetap belum dijalankan** — semuanya membutuhkan video pilot utuh; tidak ada bukti parsial yang bisa menggantikannya.
+
 ## 8. Alur QC Pilot (urutan menjalankan)
 
 1. **Pra-render:** G11 (anti-slide), G10 (sidik jari), G13 (VO selesai sebelum render final segmen yang bersangkutan).

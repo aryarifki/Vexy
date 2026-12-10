@@ -122,6 +122,29 @@ Kewajiban per produksi format panjang:
 
 ## 10. Perkiraan Waktu Prosedur
 
+### 10.0 Hasil ukur bukti skala kecil (10 Desember 2026, babak bukti kedua Fase 2)
+
+Prosedur ini **sudah dijalankan ujung-ke-ujung** pada naskah boneka dokumenter 3 segmen / 2 bab (55, 53, 58 kata; 76,4 dtk narasi rakitan) — laporan penuh: `bukti-vo/LAPORAN-BUKTI-VO.md`. Ketiga segmen lulus pada batch pertama tanpa tambal dan tanpa batch ulang. Waktu nyata per segmen:
+
+| Segmen | Batch | Saring | Verifikasi dua lapis | Total |
+|---|---|---|---|---|
+| 1 (55 kata) | 6,9 dtk | 43,5 dtk | 251,8 dtk (4 kandidat diperiksa) | **302,2 dtk** |
+| 2 (53 kata) | 10,3 dtk | 17,8 dtk | 59,5 dtk (2 kandidat) | **87,6 dtk** |
+| 3 (58 kata) | 8,5 dtk | 22,8 dtk | 30,4 dtk (1 kandidat) | **61,7 dtk** |
+
+Temuan biaya yang mengubah cara membaca tabel perkiraan di §10.1: **penggerak biaya dominan adalah jumlah kandidat yang masuk verifikasi dua lapis, bukan panjang segmen.** Segmen 1 memakan 302,2 dtk karena tiga take teratas gugur di lapisan verifikasi (bukan di saring) sehingga empat kandidat diperiksa satu per satu; segmen yang pemenang saringnya bersih selesai dalam ±1–1,5 menit. Perencanaan produksi memakai angka ini: anggarkan ±1–5 menit per segmen bergantung kebersihan kandidat, dan perlakukan ±3 menit sebagai rata-rata kasar, bukan janji.
+
+Dua temuan gerbang dari bukti yang sama, dicatat sebagai pelajaran prosedural:
+
+1. **Gerbang SPS saring punya titik buta**: segmen 3 take 1 — model menyuarakan blok gaya (ASR 92 kata vs 58 kata naskah) — sempat **lolos** gerbang SPS saring. Penangkapnya adalah rasio sejajar/jumlah kata ASR dan lapisan verifikasi dua lapis. Konsekuensi: lapis verifikasi tidak boleh dilewati dengan alasan "saring sudah lulus", dan cek rasio jumlah kata ASR-vs-naskah adalah penangkap murah yang bekerja sebelum SPS dihitung.
+2. **Artefak filter margin pada pemetaan medium**: kata pertama potongan sengketa pertama selalu gugur dari hasil pemetaan medium (terbukti dari stempel kata mentah medium: "Marco" dua kali, "Memasuki" satu kali, pada take berbeda). Ini warisan skrip induk dan berpotensi memicu sengketa semu di produksi; putusan untuk kata pertama potongan pertama wajib dicek ke keluaran medium mentah sebelum dinyatakan hilang.
+
+Kewajiban catat §9 dari bukti ini: penutup segmen terakhir = **6,16 SPS absolut, +9,9% relatif** (sehat). Kasus gugur lantai absolut juga tercatat: segmen 3 take 2 penutup 5,17 SPS (relatif −0,0% — seluruh takenya memang lambat), bahan validasi ulang konstanta 5,30.
+
+Yang **belum** terbukti oleh bukti skala kecil ini: pendengaran timbre oleh manusia pada cek sambungan §5 (penilaian memakai resep identik + selisih laju terukur: +5,2% dan −1,0%, keduanya ≤8%), perilaku prosedur pada 10–30 segmen video utuh, dan normalisasi jeda §8.1 (tidak terpicu pada bukti ini). Itu semua jatah pilot.
+
+### 10.1 Tabel perkiraan awal (dasar Wealthnest)
+
 Angka dasar **TERUKUR Wealthnest** untuk satu unit naskah pendek (±100 detik kelas Wealthnest; segmen format panjang 15–45 detik lebih pendek, jadi angka ini perkiraan konservatif per segmen, bukan hasil ukur format panjang):
 
 | Tahap | Terukur Wealthnest (per unit) | Perkiraan per segmen format panjang |
@@ -131,6 +154,6 @@ Angka dasar **TERUKUR Wealthnest** untuk satu unit naskah pendek (±100 detik ke
 | Verifikasi dua lapis pemenang | ±87 detik | ≤ ±87 detik (berkurang bila kalimat sengketa sedikit) |
 | **Total per segmen bersih** | **±185 detik (±3 menit)** | **±3 menit** |
 
-Skala jujur untuk satu video: video 5–8 menit dengan 10–30 segmen membutuhkan kira-kira **30–90 menit** prosedur VO bila semua segmen lulus pada batch pertama. Pengulangan segmen gagal menambah ±3 menit per batch ulang segmen itu. Ini **perkiraan berbasis skala**, bukan janji; pilot wajib mencatat waktu nyata per segmen dan mengganti tabel ini dengan angka terukurnya (lihat tabel pengukuran di ARSITEKTUR-RENDER.md).
+Skala jujur untuk satu video: video 5–8 menit dengan 10–30 segmen membutuhkan kira-kira **30–90 menit** prosedur VO bila semua segmen lulus pada batch pertama. Pengulangan segmen gagal menambah ±3 menit per batch ulang segmen itu. Ini **perkiraan berbasis skala**, bukan janji; pilot wajib mencatat waktu nyata per segmen pada video utuh dan membandingkannya dengan hasil ukur skala kecil di §10.0 (lihat juga tabel pengukuran di ARSITEKTUR-RENDER.md).
 
 Penghematan yang tidak boleh dilakukan: mengurangi jumlah take, melonggarkan gerbang, atau melewatkan lapis medium. Penghematan yang sah: segmen diproses berurutan mengikuti naskah sehingga cek sambungan §5 berjalan tanpa pengerjaan ulang.

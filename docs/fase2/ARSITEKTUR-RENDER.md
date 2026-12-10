@@ -1,6 +1,6 @@
 # Arsitektur Render Format Panjang Vexy — Fase 2
 
-Status: DOKUMEN DESAIN. Antarmuka mode chunk pada §2 adalah kontrak yang sedang dibangun paralel oleh pekerja lain; dokumen ini mencatatnya **persis** agar semua pihak menyamakan kata-katanya. Jangan mengubah `render.py` berdasarkan dokumen ini tanpa koordinasi — dokumen ini adalah spesifikasi, bukan implementasi.
+Status: DOKUMEN DESAIN yang sebagian sudah TERBUKTI. Kontrak mode chunk §2 **sudah dibangun dan terbukti** (babak bukti pertama Fase 2), dan opsi skala §2.5 **sudah dibangun dan terbukti pada master 1920×1080** (babak bukti kedua, 10 Desember 2026). Bagian yang masih desain murni ditandai per bagian.
 
 Konteks mesin (**SUDAH TERBUKTI**, harness studio): folder gaya (`source.html` + `style.json`) → MP4. Mesin gaya adalah fungsi murni waktu: `window.__ready`, `window.seek(t)`, canvas `#stage`, audio offline `SFX.render(scoreSound, ...)`. Vendor lokal (three.js r128 + font Google), Chromium Playwright headless. Master Fase 2: 1920×1080, 30 fps (keputusan skala di SPESIFIKASI-FORMAT-PANJANG.md §1.1).
 
@@ -20,7 +20,7 @@ Batas chunk sebaiknya selaras dengan batas segmen/bab naskah (lihat SPESIFIKASI-
 
 ## 2. Kontrak Mode Chunk `render.py`
 
-**BARU DESAIN — antarmuka persis, sedang dibangun paralel.**
+**SUDAH DIBANGUN DAN TERBUKTI** (babak bukti pertama: 3 chunk × 624 frame gaya 02, sambungan bit-exact, regresi mode lama identik — lihat `bukti/CATATAN-BUKTI.md`).
 
 ### 2.1 Argumen baru
 
@@ -48,9 +48,18 @@ Batas chunk sebaiknya selaras dengan batas segmen/bab naskah (lihat SPESIFIKASI-
 
 **Tanpa `--mulai`/`--sampai`, perilaku render.py persis seperti sebelumnya** (render penuh satu jalan). Mode chunk adalah tambahan opt-in; tidak ada perubahan perilaku bawaan.
 
+### 2.5 Opsi skala render `--skala`
+
+**SUDAH DIBANGUN DAN TERBUKTI** (babak bukti kedua, 10 Desember 2026; catatan: `bukti-1080p/CATATAN-BUKTI-1080P.md`).
+
+1. `render.py` menerima `--skala F` (bawaan 1.0). Bila F ≠ 1.0, filter `scale=w×F:h×F:flags=lanczos` ditambahkan ke rantai ffmpeg (dimensi dipaksa genap); pada mode panggung, skala diterapkan sesudah filter panggung.
+2. Inilah implementasi **Jalan A** SPESIFIKASI-FORMAT-PANJANG.md §1.1: `--skala 1.5` pada gaya kanvas 1280×720 menghasilkan master 1920×1080.
+3. Bukti: chunk [0, 20,8) gaya 02 pada `--skala 1.5` → 1920×1080, 624 frame, 30 fps, 20,800 dtk; frame t=5 dan t=15 diperiksa visual (teks tajam, tidak pecah, komposisi identik dengan acuan 720p; SSIM 0,977 terhadap acuan yang diturunkan skala). Regresi: render tanpa `--skala` tetap tepat 1280×720.
+4. Biaya terukur: 339,91 dtk per chunk 20,8 dtk (±1,9× dari 720p) — lihat §6.
+
 ## 3. Skrip Gabung `gabung.py`
 
-**BARU DESAIN.**
+**SUDAH DIBANGUN DAN TERBUKTI** (babak bukti pertama; pengukuran ulang babak kedua: 16,5 dtk untuk menggabung 3 chunk / 62,4 dtk, verifikasi frame dan durasi lulus).
 
 Tugas: menyambung chunk-chunk MP4 menjadi satu berkas video akhir.
 
@@ -78,6 +87,8 @@ Tugas: menyambung chunk-chunk MP4 menjadi satu berkas video akhir.
 
 Catatan Kaggle (**SUDAH TERBUKTI**, Wealthnest): output Kaggle **visual-identik, bukan bit-identik** dengan render lokal. Konsekuensinya: mencampur chunk lokal dan chunk Kaggle dalam satu video diperbolehkan hanya bila lulus gerbang kesinambungan warna/font antar-chunk (QC-FORMAT-PANJANG.md), dan asal-usul setiap chunk dicatat di manifes.
 
+Catatan Kaggle jalur HTML Vexy (**HASIL NEGATIF**, babak bukti kedua 10 Desember 2026): percobaan menjalankan harness ini di kernel Kaggle tertahan di platform — dataset tidak terbaca (403 pada status), notebook besar ditolak (400), dan 5 kernel pembawa+render berstatus QUEUED ±75 menit tanpa eksekusi. Jalur ini **belum terbukti dan belum tertolak**; harness tidak terbukti gagal. Rincian dan angka: §6.1 dan `bukti-kaggle/CATATAN-BUKTI-KAGGLE.md`. Sampai ada bukti sebaliknya, perencanaan produksi memakai jalur lokal berurutan/antre sebagai satu-satunya jalur terukur.
+
 **Render lokal adalah bawaan** (SUDAH TERBUKTI sebagai kebijakan Wealthnest, diteruskan ke Vexy). Kaggle adalah akselerasi opt-in per produksi, bukan bawaan.
 
 ### 4.2 Pemulihan chunk gagal
@@ -104,33 +115,36 @@ Isi wajib:
 
 Manifes adalah satu-satunya sumber kebenaran untuk "chunk ini dirender dengan parameter apa". Bila manifes dan berkas di disk berbeda, yang salah adalah prosesnya, bukan manifesnya — berhenti dan selidiki.
 
-## 6. Model Biaya/Waktu: Tabel Pengukuran Pilot
+## 6. Model Biaya/Waktu: Tabel Pengukuran
 
-**WAJIB DIISI PILOT — jangan diisi dari perkiraan.** Tabel di bawah ini sengaja kosong. Pilot pertama mengukur dan mengisinya; angka hasil pilot menjadi dasar perencanaan produksi berikutnya. Mengarang angka di tabel ini adalah cacat dokumen.
+**Aturan tetap: jangan diisi dari perkiraan.** Tabel di bawah ini pertama kali sengaja dikosongkan untuk pilot. Pada **babak bukti kedua Fase 2 (10 Desember 2026)** sebagian sel diisi dari pengukuran bukti nyata — setiap angka bertanda sumbernya: **LOKAL TERUKUR** (render/ukur di VM ini), **KAGGLE** (terukur di Kaggle), atau **SKALA PERKIRAAN** (turunan aritmetik dari angka terukur, bukan pengukuran). Sel yang memang hanya bisa diukur pilot utuh tetap ditandai menunggu pilot. Mengarang angka di tabel ini adalah cacat dokumen.
 
 ### 6.1 Laju render per gaya
 
 | Gaya | Jalan skala | Detik render per detik video (lokal) | Detik render per detik video (Kaggle) | Catatan |
 |---|---|---|---|---|
-| _(isi pilot)_ | | | | |
-| _(isi pilot)_ | | | | |
-| _(isi pilot)_ | | | | |
+| 02 Chalk Talk (salinan panjang 62,4 dtk) | Kanvas asli 1280×720 (tanpa skala) | **±8,7** — LOKAL TERUKUR: ±180 dtk per chunk 20,8 dtk (babak bukti pertama) | Tidak terukur — lihat catatan Kaggle di bawah tabel | Laju tangkapan Playwright; encode 720p |
+| 02 Chalk Talk (salinan panjang) | A — skala render 1,5× ke 1920×1080 | **16,34** — LOKAL TERUKUR: 339,91 dtk per chunk 20,8 dtk (bukti-1080p) | Tidak terukur | ±1,9× lebih lambat dari 720p; selisihnya di encode libx264 pada piksel 2,25×, tangkapan tidak berubah |
+| _(gaya pilot)_ | | _(isi pilot)_ | _(isi pilot)_ | |
+
+**Catatan Kaggle (HASIL NEGATIF, 10 Desember 2026):** bukti render paralel Kaggle untuk jalur HTML **gagal di tahap eksekusi platform, bukan di harness**. Tiga pendekatan dicoba: (1) pola dataset+kernel Wealthnest — unggahan dataset dilaporkan "successful" tetapi dataset tidak pernah muncul dan status menjawab `403 Forbidden GetDatasetStatus`; (2) muatan disemat base64 di notebook — ditolak `400 Bad Request SaveKernel` pada 9,52 MB dan 1,74 MB, kontrol 0,63 MB lolos (ada batas ukuran notebook di antaranya); (3) muatan dibagi 2 kernel pembawa + `kernel_sources` — 5 kernel ter-push (sempat terbukti batas `Maximum batch CPU session count of 5`), tetapi **kelimanya berstatus QUEUED ±75 menit tanpa pernah dieksekusi** (acuan Wealthnest: antre ±20 detik). Tidak ada chunk Kaggle yang dihasilkan, jadi tidak ada angka Kaggle yang sah untuk diisi. Kernel dibiarkan ter-push dan skrip polling ditinggal berjalan; putaran berikutnya tinggal memanen bila antrean bergerak. Kronologi dan kutipan error persis: `bukti-kaggle/CATATAN-BUKTI-KAGGLE.md`. Status jalur Kaggle untuk Vexy: **BELUM TERBUKTI — tertahan di platform**, bukan tertolak; harness-nya sendiri tidak terbukti gagal (Chromium/Playwright di kernel belum pernah sempat berjalan).
 
 ### 6.2 Waktu per chunk dan gabung
 
 | Ukuran chunk (detik) | Waktu render per chunk (lokal) | Waktu render per chunk (Kaggle) | Overhead gabung.py (seluruh video) |
 |---|---|---|---|
-| _(isi pilot)_ | | | |
-| _(isi pilot)_ | | | |
+| 20,8 (720p, gaya 02) | **±180 dtk** — LOKAL TERUKUR | Tidak terukur (lihat catatan Kaggle §6.1) | — |
+| 20,8 (1080p skala 1,5×, gaya 02) | **339,91 dtk** — LOKAL TERUKUR | Tidak terukur | — |
+| 62,4 utuh (3 chunk 720p) | ±540 dtk berurutan — SKALA PERKIRAAN dari 3 × ±180 | Tidak terukur | **16,5 dtk** — LOKAL TERUKUR (gabung ulang 3 chunk babak pertama, verifikasi frame/durasi lulus) |
 
 ### 6.3 Total jam produksi per tahap (satu video pilot)
 
-| Tahap | Waktu terukur pilot | Catatan |
+| Tahap | Waktu terukur | Catatan |
 |---|---|---|
-| Naskah | _(isi pilot)_ | |
-| VO (semua segmen, termasuk pengulangan) | _(isi pilot)_ | Bandingkan dengan perkiraan PROSEDUR-VO-FORMAT-PANJANG.md §10 |
-| Render (semua chunk) | _(isi pilot)_ | |
-| Gabung | _(isi pilot)_ | |
+| Naskah | _(isi pilot)_ | Belum ada pengukuran |
+| VO (semua segmen, termasuk pengulangan) | **451,5 dtk untuk 3 segmen boneka (76,4 dtk narasi)** — LOKAL TERUKUR (bukti-vo) | Per segmen 302,2 / 87,6 / 61,7 dtk; penggerak biaya adalah jumlah kandidat yang masuk verifikasi dua lapis, bukan panjang segmen. Rincian: PROSEDUR-VO-FORMAT-PANJANG.md §10 |
+| Render (semua chunk) | Per chunk terukur di §6.2; total video pilot _(isi pilot)_ | Ekstrapolasi jujur: video 62,4 dtk gaya 02 pada 1080p ≈ 3 × 339,91 ≈ ±17 menit (SKALA PERKIRAAN) |
+| Gabung | **16,5 dtk** untuk video 62,4 dtk / 3 chunk — LOKAL TERUKUR | Lihat §6.2 |
 | QC | _(isi pilot)_ | Bandingkan dengan biaya sapu QC-FORMAT-PANJANG.md §2 |
 | **Total** | _(isi pilot)_ | |
 
@@ -141,7 +155,7 @@ Dicatat agar tidak dibangun ulang dan tidak tertukar perannya.
 ### 7.1 Huashu (huashu-art-motion)
 
 - Peran: **arsitektur acuan per shot** untuk jalur HTML — produksi per shot dengan tabel shot + lint.
-- Friksi nyata (**SUDAH TERBUKTI**): perkakas dan laporan gerbang huashu berbahasa Mandarin. Untuk Vexy, laporan gerbang huashu wajib dibungkus **lapisan laporan Bahasa Indonesia** sebelum masuk berkas produksi; putusan gerbang tidak boleh bergantung pada laporan yang tidak dibaca peninjau.
+- Friksi nyata (**SUDAH TERBUKTI**): perkakas dan laporan gerbang huashu berbahasa Mandarin. Untuk Vexy, laporan gerbang huashu wajib dibungkus **lapisan laporan Bahasa Indonesia** sebelum masuk berkas produksi; putusan gerbang tidak boleh bergantung pada laporan yang tidak dibaca peninjau. **Lapisan itu sekarang SUDAH DIBANGUN** (babak bukti kedua Fase 2): `LAPORAN-HUASHU-ID.md` di folder fase2 — templat catatan pengiriman siap salin-isi per gerbang (storyboard_lint, clip_lint, qa.py, deliver.py), bagian khusus stempel kuning dengan 4 alasan kuning nyata dokumenter data, glosarium 105 entri Mandarin→Indonesia dari keluaran nyata uji huashu, dan satu contoh terisi penuh.
 - Friksi nyata lain (**SUDAH TERBUKTI**): gerbang film huashu bisa berstatus kuning untuk tata letak grafik — status kuning bukan lulus; penanganannya diputuskan peninjau, bukan diabaikan.
 - Pelajaran proses (**SUDAH TERBUKTI**): dalam produksi nyata, langkah peninjau independen pada alur huashu wajib benar-benar dijalankan, bukan dianggap sudah tercakup oleh lint otomatis.
 
