@@ -1,3 +1,13 @@
+<p align="center">
+  <img src="assets/banner.png" alt="Vexy — Long-Form Animation & Documentary Studio" width="100%" />
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Format-16%3A9%20Long--Form-C86446?style=flat-square" alt="Format: 16:9 Long-Form" />
+  <img src="https://img.shields.io/badge/Styles-62%20Visual%20Presets-141210?style=flat-square" alt="Styles: 62 Visual Presets" />
+  <img src="https://img.shields.io/github/license/aryarifki/Vexy?style=flat-square" alt="License" />
+</p>
+
 # Vexy
 
 Studio animasi video panjang untuk dokumenter, cerita, dongeng, dan film 16:9 — 62 gaya visual dalam satu pipa render yang deterministik dan diawasi manusia.
