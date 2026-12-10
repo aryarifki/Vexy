@@ -114,6 +114,12 @@ Bukti-bukti parsial yang menyentuh gerbang dokumen ini, dicatat agar pilot tidak
 4. **G16 belum terbukti**: percobaan chunk Kaggle jalur HTML berakhir negatif di platform (kernel QUEUED ±75 menit, dataset 403) — bukan gagal gerbang, melainkan tidak pernah dieksekusi (`bukti-kaggle/CATATAN-BUKTI-KAGGLE.md`). G4 (offset A/V per sambungan pada gabungan lintas mesin) ikut menunggu jalur itu atau pilot.
 5. **G1–G3, G6, G7, G10–G12, G14 tetap belum dijalankan** — semuanya membutuhkan video pilot utuh; tidak ada bukti parsial yang bisa menggantikannya.
 
+### 9.1 Catatan penutupan Fase 2 (10 Desember 2026)
+
+1. **G16 — cabang Kaggle DITUTUP**: pemeriksaan panen terakhir (10 Des 2026, 11:46 WIB) menemukan kelima kernel tetap QUEUED dan tidak pernah tereksekusi; polling dihentikan, kernel dihapus. Putusan akhir opsi Kaggle jalur HTML: **NEGATIF FINAL pada kondisi platform sekarang** (`bukti-kaggle/CATATAN-PANEN-KAGGLE.md`). G16 dengan demikian tidak berlaku untuk produksi lokal murni dan hanya hidup kembali bila jalur Kaggle dibuka lagi dengan bukti eksekusi nyata.
+2. **Jalan B (kanvas asli 1080p) terbukti** pada tingkat chunk (gaya 02 diporting natif 1920×1080; 450 frame / 15,000 dtk; frame diperiksa visual tajam) — `bukti-jalan-b/CATATAN-BUKTI-JALAN-B.md`. Ini menyentuh G15/G6 pada tingkat chunk untuk jalan B; pada berkas akhir video utuh tetap jatah produksi berikutnya.
+3. **Video uji utuh TIDAK selesai pada penutupan ini**: naskah 12 segmen selesai dan VO mencapai 4/12 segmen lulus penuh sebelum penyedia mengembalikan HTTP 429 berulang (lihat PROSEDUR-VO-FORMAT-PANJANG.md §10.2). Tanpa narasi utuh tidak ada render uji dan tidak ada berkas akhir, sehingga **G1–G4, G6, G7, G10–G12, G14 tetap belum dijalankan** dan toleransi offset 40 ms (G4) tetap belum tertinjau dari data — keduanya berpindah ke penyelesaian susulan video uji (sesudah kuota penyedia pulih) atau pilot, mana yang lebih dulu. G10 sebagian terpenuhi: sidik jari struktur video uji tercatat sebagai pembanding awal di `bukti-uji-utuh/naskah-uji.md`. G13 terbukti sebagian pada skala utuh (4 segmen lulus seluruh gerbang prosedural; 3 segmen gagal drift; 1 sambungan gagal +9,0%).
+
 ## 8. Alur QC Pilot (urutan menjalankan)
 
 1. **Pra-render:** G11 (anti-slide), G10 (sidik jari), G13 (VO selesai sebelum render final segmen yang bersangkutan).

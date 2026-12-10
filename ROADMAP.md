@@ -1,7 +1,7 @@
 # Roadmap Vexy
 
 Lima fase pembangunan studio video panjang YouTube 16:9 (dokumenter, cerita,
-dongeng, film). Status diperbarui terakhir: **10 Desember 2026, 11:40 WIB**.
+dongeng, film). Status diperbarui terakhir: **10 Desember 2026, 12:20 WIB**.
 
 ## Fase 0 — Fondasi dan rumah baru · SELESAI
 
@@ -29,12 +29,16 @@ dongeng, film). Status diperbarui terakhir: **10 Desember 2026, 11:40 WIB**.
   Vexy-Skills sebagai skill keenam, commit `9632424`, terverifikasi
   `verify_repo.py` lulus, dan terpasang aktif untuk perencanaan kanal.
 
-## Fase 2 — Arsitektur pipa panjang · SELESAI DIBANGUN, MENUNGGU UJI PILOT
+## Fase 2 — Arsitektur pipa panjang · SELESAI (dengan dua sisa berpindah, tertulis di bawah)
 
 Inti fase ini dikerjakan 10 Desember 2026 atas perintah pemilik ("Mulai
 Fase 2 sekarang"): empat dokumen desain tertulis, mode chunk harness
-dibangun dan dibuktikan dengan render nyata. Yang tersisa dari fase ini
-bukan lagi pembangunan, melainkan pembuktian di pilot Fase 3.
+dibangun dan dibuktikan dengan render nyata. Babak penutupan (perintah
+pemilik "selesaikan fase 2", 10 Desember 2026) menutup semua sisa utang
+bukti yang bisa ditutup putaran ini; daftar bukti penutupnya ada di
+bagian akhir seksi ini. Dua sisa berpindah secara tertulis: penyelesaian
+video uji utuh (terhenti batas kuota penyedia) dan pendengaran timbre
+oleh telinga manusia (jatah penilaian pemilik/pilot).
 
 Sudah terbukti:
 
@@ -118,24 +122,56 @@ pertama:
   kernel pembawa + `kernel_sources`): dataset tidak terbaca (403 pada
   status), notebook besar ditolak (400), dan 5 kernel berstatus QUEUED
   ±75 menit tanpa pernah dieksekusi. Harness-nya sendiri **tidak**
-  terbukti gagal — eksekusi tidak pernah dimulai. Kernel dibiarkan
-  ter-push dan polling ditinggal berjalan untuk dipanen putaran
-  berikutnya. Artefak: bukti lokal `bukti-kaggle/`.
+  terbukti gagal — eksekusi tidak pernah dimulai. Putusan akhirnya ada
+  di babak penutupan di bawah. Artefak: bukti lokal `bukti-kaggle/`.
 
-Baru desain / belum terbukti, menunggu pembuktian pilot:
+Babak penutupan (10 Desember 2026, perintah pemilik "selesaikan
+fase 2"):
 
-- Prosedur VO belum pernah dijalankan pada video panjang sungguhan
-  10–30 segmen; pendengaran timbre manusia pada cek sambungan belum
-  dilakukan; validasi ulang konstanta lantai penutup 5,30 SPS pada
-  penutup video panjang menunggu kasus nyata dari pilot.
-- Render chunk paralel Kaggle belum terbukti (hasil negatif platform di
-  atas); yang terukur hanya lokal berurutan. Keluaran Kaggle
-  Wealthnest terbukti visual-identik, bukan bit-identik.
-- Gerbang QC G1–G3, G6, G7, G10–G12, G14 belum pernah dijalankan —
-  semuanya membutuhkan video pilot utuh. G4/G16 menunggu jalur Kaggle
-  atau pilot.
-- Porting tata letak 41 gaya vertikal ke 16:9 penuh tetap per gaya sesuai
-  kebutuhan produksi (jalur portingnya sudah terbukti pada gaya 28).
+- **Opsi Kaggle jalur HTML: NEGATIF FINAL, ditutup.** Pemeriksaan panen
+  terakhir (11:46 WIB) menemukan kelima kernel tetap QUEUED dan tidak
+  pernah tereksekusi sejak push; polling dihentikan dan kelima kernel
+  dihapus (slot sesi bebas, terkonfirmasi bersih). Opsi ini ditutup
+  pada kondisi platform sekarang — antrean batch tidak pernah
+  mengeksekusi, bukan karena harness gagal. Artefak: bukti lokal
+  `bukti-kaggle/CATATAN-PANEN-KAGGLE.md`.
+- **Jalan B (kanvas asli 1080p) terbukti.** Gaya 02 Chalk Talk
+  diporting sungguhan ke kanvas asli 1920×1080 (papan dibakar ulang
+  pada 4050×1080, koordinat dan font ×1,5, tanpa `--skala`): chunk
+  15 detik terverifikasi 1920×1080 / 450 frame / 15,000 dtk, nol
+  pageerror, frame tajam dengan grain papan natif. Laju 18,15 dtk
+  render per dtk video (±11% di atas Jalan A). Kedua jalan skala
+  spesifikasi kini terbukti. Artefak: bukti lokal `bukti-jalan-b/`.
+- **Video uji utuh: TERHENTI SEBAGIAN oleh batas kuota penyedia.**
+  Naskah dokumenter uji 12 segmen / 4 bab ("Sejarah Jam Mekanik",
+  710 kata) selesai; prosedur VO berjalan pada skala utuh dan 4 dari
+  12 segmen lulus penuh, sebelum API Gemini TTS mengembalikan HTTP
+  429 berulang lintas kunci dan pekerjaan dihentikan sesuai aturan
+  berhenti keras 429. Temuan skala utuh yang terbukti: gerbang rasio
+  kata ASR menangkap 3 take blok-gaya sebelum penilaian SPS;
+  kegagalan drift massal 3 dari 7 segmen yang digenerasi; satu
+  sambungan gagal +9,0%. Tanpa narasi utuh, render uji dan QC penuh
+  tidak dijalankan. Artefak: bukti lokal `bukti-uji-utuh/`.
+
+Dua sisa yang berpindah (ditulis persis, tidak diklaim selesai):
+
+- **Penyelesaian video uji utuh** — batch 2 segmen 2/6/7, generasi
+  segmen 8–12, perbaikan sambungan 3→4, rakitan narasi, render oleh
+  agy, dan QC G1–G16 atas berkas akhir (termasuk peninjauan toleransi
+  offset 40 ms G4 dari data nyata dan catatan SPS penutup video untuk
+  validasi konstanta 5,30) — menunggu kuota penyedia pulih dan
+  diorganisasi ulang; bukan lagi pembangunan Fase 2, melainkan
+  penyelesaian satu produksi uji.
+- **Pendengaran timbre oleh telinga manusia** pada cek sambungan VO —
+  secara inheren bukan milik Fase 2; ini jatah penilaian
+  Adryan/pilot dan tetap terbuka sampai telinga manusia benar-benar
+  mendengarnya.
+
+Catatan yang tetap berlaku:
+
+- Porting tata letak 41 gaya vertikal ke 16:9 penuh tetap per gaya
+  sesuai kebutuhan produksi (jalur portingnya sudah terbukti pada
+  gaya 28 dan, untuk kanvas asli 1080p, pada bukti Jalan B).
 
 ## Fase 3 — Pilot dokumenter · BELUM DIMULAI
 

@@ -157,3 +157,20 @@ Angka dasar **TERUKUR Wealthnest** untuk satu unit naskah pendek (±100 detik ke
 Skala jujur untuk satu video: video 5–8 menit dengan 10–30 segmen membutuhkan kira-kira **30–90 menit** prosedur VO bila semua segmen lulus pada batch pertama. Pengulangan segmen gagal menambah ±3 menit per batch ulang segmen itu. Ini **perkiraan berbasis skala**, bukan janji; pilot wajib mencatat waktu nyata per segmen pada video utuh dan membandingkannya dengan hasil ukur skala kecil di §10.0 (lihat juga tabel pengukuran di ARSITEKTUR-RENDER.md).
 
 Penghematan yang tidak boleh dilakukan: mengurangi jumlah take, melonggarkan gerbang, atau melewatkan lapis medium. Penghematan yang sah: segmen diproses berurutan mengikuti naskah sehingga cek sambungan §5 berjalan tanpa pengerjaan ulang.
+
+### 10.2 Hasil uji utuh parsial (penutupan Fase 2, 10 Desember 2026)
+
+Prosedur dijalankan pada skala utuh untuk pertama kali: naskah dokumenter "Sejarah Jam Mekanik", 12 segmen / 4 bab, 57–60 kata per segmen, 710 kata total (naskah lengkap: `bukti-uji-utuh/naskah-uji.md`). Pekerjaan **terhenti oleh penyedia**: mulai segmen 4, Gemini mengembalikan HTTP 429 "kuota terlampaui" berulang lintas kunci (pola pelambatan laju penyedia, bukan kunci mati), dan sesuai aturan berhenti keras 429 tidak ada panggilan lanjutan pada putaran ini. Hasil sampai penghentian (laporan penuh: `bukti-uji-utuh/LAPORAN-VO-UJI.md`):
+
+| Aspek | Hasil |
+|---|---|
+| Segmen lulus penuh (saring + verifikasi dua lapis) | **4 dari 12**: segmen 1 (take 3, SPS 5,512, penutup 5,84), 3 (take 3, 5,029, 5,54), 4 (take 1, 5,483, 6,05), 5 (take 2, 5,831, 6,21) — semua verifikasi 4/4 kalimat menurut standar baca produksi atas teks medium mentah |
+| Segmen gagal batch 1 | **3 dari 7 yang digenerasi** (segmen 2, 6, 7): seluruh take gugur drift SPS (+15% s.d. +27%, pola sepertiga pertama lambat; drift artikulasi pun >10% sehingga normalisasi jeda §8.1 secara sah **tidak** terpicu) — laju kegagalan drift pada skala utuh jauh di atas bukti skala kecil (0 dari 3) |
+| Segmen belum digenerasi | 5 (segmen 8–12) — naskah siap, generasi tidak pernah dimulai |
+| Gerbang rasio kata ASR (pelajaran titik buta §10.0 butir 1) | **Bekerja sebagai gerbang eksplisit**: 3 take menyuarakan blok gaya (rasio kata ASR 1,74 / 1,55 / 1,53) ditolak **sebelum** penilaian SPS, termasuk dua take di segmen 5 yang tanpanya bisa terpilih salah |
+| Cek sambungan §5 | Segmen 4→5 lulus (+6,3%); **segmen 3→4 GAGAL +9,0%** (ambang ≤8%) — satu segmen wajib diulang pada penyelesaian susulan |
+| Penutup segmen terendah | 5,38 SPS — tidak ada kasus penutup di bawah lantai absolut 5,30 pada 24 take yang tersaring |
+| Kewajiban catat §9 (penutup video) | **Belum tercatat** — segmen 12 tidak pernah digenerasi; validasi ulang konstanta 5,30 pada penutup video panjang tetap terbuka dan berpindah ke penyelesaian susulan/pilot |
+| Waktu terukur (7 segmen yang digenerasi) | **451,2 dtk total**: batch 89,8 + saring 202,3 + verifikasi 159,1 — latensi take membengkak ke ±46 dtk menjelang 429 penuh |
+
+Yang dibuktikan putaran ini pada skala utuh: gerbang rasio kata menutup titik buta saring; kegagalan drift massal adalah risiko nyata skala panjang (anggaran batch ulang harus dianggap normal, bukan pengecualian); dan batas laju penyedia adalah risiko jadwal yang nyata — 12 segmen × 4 take tidak selalu muat dalam satu jendela kuota. Yang **belum** terbukti bertambah satu: perilaku ujung-ke-ujung pada 12 segmen selesai dan rakitan narasi utuh — keduanya menunggu penyelesaian susulan sesudah kuota pulih. Pendengaran timbre manusia tetap belum dilakukan (jatah pilot, tidak diklaim di sini).
