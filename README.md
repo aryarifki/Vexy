@@ -22,6 +22,17 @@ dipertahankan). Seluruh 62 gaya sudah terporting ke pipa HyperFrames dan
 lolos uji asap tanpa pengecualian; klik poster mana pun di halaman ini untuk
 menonton pratinjau MP4-nya.
 
+## Table of Contents
+
+- [Etalase animasi](#etalase-animasi)
+- [Lihat hasilnya: 62 gaya](#lihat-hasilnya-62-gaya)
+- [Yang bisa dilakukan pipa ini](#yang-bisa-dilakukan-pipa-ini)
+- [Arsitektur mutakhir](#arsitektur-mutakhir)
+- [Status proyek per 10 Desember 2026](#status-proyek-per-10-desember-2026)
+- [Bukti pengujian](#bukti-pengujian)
+- [Peta isi repo](#peta-isi-repo)
+- [Catatan reproduksi, atribusi, dan lisensi](#catatan-reproduksi-atribusi-dan-lisensi)
+
 ## Etalase animasi
 
 ### 05 · Data Story — gaya pilot
@@ -223,3 +234,7 @@ negatif dan pekerjaan yang terhenti:
 - Gaya animasi berasal dari pustaka Vexy-Skills, ekstrak nafay3d.com;
   atribusi Nafay 3D wajib dipertahankan. Kode dan dokumen repo Vexy
   berlisensi Apache License 2.0.
+
+---
+
+<p align="center">Maintained by <a href="https://github.com/aryarifki">Arya Rifki</a> · <a href="https://avenia.my.id">avenia.my.id</a></p>
