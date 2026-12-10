@@ -29,16 +29,16 @@ dongeng, film). Status diperbarui terakhir: **10 Desember 2026, 12:20 WIB**.
   Vexy-Skills sebagai skill keenam, commit `9632424`, terverifikasi
   `verify_repo.py` lulus, dan terpasang aktif untuk perencanaan kanal.
 
-## Fase 2 — Arsitektur pipa panjang · SELESAI (dengan dua sisa berpindah, tertulis di bawah)
+## Fase 2 — Arsitektur pipa panjang · SELESAI
 
 Inti fase ini dikerjakan 10 Desember 2026 atas perintah pemilik ("Mulai
 Fase 2 sekarang"): empat dokumen desain tertulis, mode chunk harness
 dibangun dan dibuktikan dengan render nyata. Babak penutupan (perintah
 pemilik "selesaikan fase 2", 10 Desember 2026) menutup semua sisa utang
 bukti yang bisa ditutup putaran ini; daftar bukti penutupnya ada di
-bagian akhir seksi ini. Dua sisa berpindah secara tertulis: penyelesaian
-video uji utuh (terhenti batas kuota penyedia) dan pendengaran timbre
-oleh telinga manusia (jatah penilaian pemilik/pilot).
+bagian akhir seksi ini. Video uji utuh ditutup
+final malam yang sama sesudah aturan VO diperbarui; pendengaran timbre
+dan paham bisu adalah penilaian pemilik/pilot.
 
 Sudah terbukti:
 
@@ -153,19 +153,19 @@ fase 2"):
   sambungan gagal +9,0%. Tanpa narasi utuh, render uji dan QC penuh
   tidak dijalankan. Artefak: bukti lokal `bukti-uji-utuh/`.
 
-Dua sisa yang berpindah (ditulis persis, tidak diklaim selesai):
+Penutupan final (10 Desember 2026 malam, sesudah aturan VO diperbarui
+menjadi tanpa audit dan VO 12/12 terkunci vonis telinga pemilik):
 
-- **Penyelesaian video uji utuh** — batch 2 segmen 2/6/7, generasi
-  segmen 8–12, perbaikan sambungan 3→4, rakitan narasi, render oleh
-  agy, dan QC G1–G16 atas berkas akhir (termasuk peninjauan toleransi
-  offset 40 ms G4 dari data nyata dan catatan SPS penutup video untuk
-  validasi konstanta 5,30) — menunggu kuota penyedia pulih dan
-  diorganisasi ulang; bukan lagi pembangunan Fase 2, melainkan
-  penyelesaian satu produksi uji.
-- **Pendengaran timbre oleh telinga manusia** pada cek sambungan VO —
-  secara inheren bukan milik Fase 2; ini jatah penilaian
-  Adryan/pilot dan tetap terbuka sampai telinga manusia benar-benar
-  mendengarnya.
+- **Video uji utuh selesai dirender final dan QC penuh.** Narasi
+  12 segmen 335,61 dtk, render empat bab HyperFrames 1920×1080
+  (10.068 frame), gabung persis frame, berkas akhir 335,632 dtk.
+  QC G1–G16 dijalankan: G1 lulus sesudah perbaikan transisi kartu,
+  G4 lulus metode korelasi (offset tunak +21,33 ms), G13 terkunci
+  vonis telinga pemilik. G3 paham bisu dan timbre menunggu vonis
+  pemilik sebagai penilaian, bukan pekerjaan belum selesai.
+  Laporan: `bukti/bukti-uji-utuh/LAPORAN-PENUTUPAN-FASE2.md`.
+- Tabel biaya, putusan konstanta penutup, dan revisi metode G4
+  tertulis di dokumen Fase 2.
 
 Catatan yang tetap berlaku:
 

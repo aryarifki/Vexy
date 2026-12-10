@@ -174,3 +174,56 @@ Prosedur dijalankan pada skala utuh untuk pertama kali: naskah dokumenter "Sejar
 | Waktu terukur (7 segmen yang digenerasi) | **451,2 dtk total**: batch 89,8 + saring 202,3 + verifikasi 159,1 — latensi take membengkak ke ±46 dtk menjelang 429 penuh |
 
 Yang dibuktikan putaran ini pada skala utuh: gerbang rasio kata menutup titik buta saring; kegagalan drift massal adalah risiko nyata skala panjang (anggaran batch ulang harus dianggap normal, bukan pengecualian); dan batas laju penyedia adalah risiko jadwal yang nyata — 12 segmen × 4 take tidak selalu muat dalam satu jendela kuota. Yang **belum** terbukti bertambah satu: perilaku ujung-ke-ujung pada 12 segmen selesai dan rakitan narasi utuh — keduanya menunggu penyelesaian susulan sesudah kuota pulih. Pendengaran timbre manusia tetap belum dilakukan (jatah pilot, tidak diklaim di sini).
+
+## 11. Amendemen 2026-12-10 malam — Aturan VO Baru Wealthnest Berlaku untuk Vexy (dikunci Adryan 2026-12-10 22:11 WIB)
+
+Atas perintah Adryan, aturan VO baru Wealthnest (amendemen 2026-12-10 21:36 WIB di `~/workspace/wealthnest-voice/PROSEDUR-VO-PARALEL.md`) **berlaku juga untuk Vexy**, menggantikan norma batch 4 take paralel di §2–§3 dan §7 dokumen ini. Alasan Adryan: semua take pertama sebenarnya berhasil dan sempurna di telinganya. Bukti pendukungnya dari Wealthnest malam yang sama: empat take CASA dari Google AI Studio lulus semua gerbang SPS dengan margin lebar (drift −1,6% s.d. +3,2%, penutup 6,59–7,23 SPS), dan yang terbukti terlalu sempit adalah ekspektasi durasi turunan kalibrasi kata/detik, bukan gerbang SPS-nya.
+
+Aturan yang berlaku sejak amendemen ini, per segmen:
+
+1. **Alur take-pertama-dulu:** generate **take pertama** segmen itu lebih dulu — di jalur mana pun yang sedang dipakai (API saat kuota sehat, Google AI Studio sebagai jalur cadangan resmi saat kuota habis) — saring gerbang wajib butir 3, lalu kirim ke Adryan untuk persetujuan telinga. Bila bagus, Adryan langsung menyetujui dan take itu terkunci; tidak ada batch lanjutan dan tidak ada perburuan 4–16 take sebagai norma. Undian tambahan hanya dijalankan bila take pertama gugur gerbang wajib atau ditolak telinga Adryan. Eskalasi §7 (tambal lokal → undian baru segmen itu → berhenti dan lapor) tetap berlaku untuk segmen yang memang gagal, dengan "batch baru" dibaca sebagai undian tambahan segmen itu saja.
+2. **Vonis durasi turunan kalibrasi kata/detik dihapus sebagai gerbang.** Estimasi kata/detik hanya asumsi perencanaan kelas durasi, bukan vonis kualitas, dan tidak boleh dipakai menghakimi take sebelum diukur. Penggantinya pita rerata SPS sebagaimana amendemen Wealthnest (kelas ±100 dtk: rerata ≥5,50 SPS dan durasi berkas ≤115 dtk); untuk segmen format panjang, pita rerata SPS yang sama dipakai sebagai saring keloyoan merata, tanpa vonis durasi absolut turunan hitungan kata. Jeda napas sehat tidak boleh dipangkas demi angka durasi; normalisasi jeda tetap hanya penyelamatan bersyarat §8.1.
+3. **Gerbang wajib tetap tanpa pelonggaran di kedua jalur:** drift antar-pertiga ±10% SPS (§4); lantai penutup segmen absolut 5,30 SPS dan relatif maksimal 8% di bawah rerata take (§4); verifikasi fidelitas dua lapis (§6, termasuk cek rasio jumlah kata ASR penangkap gaya-dibacakan di jalur API); konsistensi karakter suara dan cek sambungan antar segmen ≤8% (§5); larangan ekor tumbal dan micro time-stretch (§8.2). Take yang gugur gerbang ini dibuang di jalur mana pun, termasuk take pertama. Urutan penilaian yang benar: ukur dulu, vonis kemudian; durasi di atas estimasi perencanaan bukan bukti drift.
+4. **Penerapan terdekat — penutupan segmen 6, 7, 9 video uji utuh (Jumat 2026-12-11):** take pertama tiap segmen digenerasi lalu dikirim ke Adryan untuk persetujuan telinga, dengan eksperimen kalimat prima segmen 7 tetap didahulukan pada jendela reset kuota ±15:00 WIB. Undian tambahan hanya bila gugur gerbang wajib atau ditolak telinganya.
+
+Nuansa yang dicatat jujur tanpa membantah keputusan: segmen Vexy pendek ±60 kata adalah kelas naskah yang drift-nya terbukti paling sering gagal di kedua jalur — segmen 7 minimum +11,5% dari 20+ take, segmen 6 gagal berulang termasuk take AI Studio berdrift +17,2%, dan temuan Wealthnest malam yang sama menyatakan drift memburuk pada naskah pendek di kedua jalur. Karena itu pada segmen pendek gerbang wajib butir 3 tetap menjadi saring yang bekerja **sebelum** persetujuan telinga, dan kemungkinan undian tambahan pada segmen 6/7/9 lebih tinggi daripada pada naskah panjang kelas Wealthnest. Itu bukan alasan mempertahankan perburuan batch sebagai norma; itu alasan gerbangnya tidak ikut dilonggarkan.
+
+## 12. Amendemen 2026-12-10 malam — Vonis Telinga Adryan Adalah Vonis Akhir; Drift dan Lantai Penutup Turun Menjadi Penasihat (dikunci Adryan 2026-12-10 22:38 WIB)
+
+Pemicunya penutupan VO video uji utuh malam yang sama. Take pertama Google AI Studio segmen 6, 7, dan 9 disaring menurut §11 butir 3 dan ketiganya dinyatakan gugur drift (segmen 6 +14,4%, segmen 7 +38,3%, segmen 9 +27,7% dengan penutup 5,18 di bawah lantai absolut 5,30; fidelitas ketiganya bersih 4/4). Ketiganya dikirim ke Adryan, dan vonisnya: **ketiganya sempurna di telinganya — emosi dapat, tempo stabil, artikulasi jelas, dan ekspresif** — disertai pertanyaan atas dasar apa penyaringan itu dilakukan, mengingat aturan sekali-take-berhasil Wealthnest sudah diterapkan ke Vexy di §11. Ketiga take itu terkunci sebagai pemenang final dan VO uji utuh menjadi 12/12 (catatan lengkap: `bukti-uji-utuh/LAPORAN-VO-UJI.md`, seksi penutupan).
+
+Bukti ketidakkonsistenan metrik yang mengikat amendemen ini:
+
+- **Segmen 6:** SPS per kalimat rata (5,96 / 6,36 / 5,87 / 5,84), tetapi drift pertiga terukur **+14,4%**. Dua cara mengukur tempo take yang sama memberi vonis berlawanan.
+- **Segmen 7:** tempo yang terdengar stabil di telinga pemilik kanal terukur drift **+38,3%** (SPS per kalimat 4,92 → 5,86 → 6,19 → 7,58). Eksperimen pelempar pun tidak mengubah angka itu, dan telinga tidak mendengar cacatnya.
+- Kesimpulan: **metrik drift antar-pertiga tidak mengukur kestabilan tempo yang terdengar pada segmen pendek** (±60 kata). Ia mengukur pembagian suku kata ke tiga jendela indeks-kata, bukan rasa tempo. Mempertahankannya sebagai penggugur berarti membuang take yang bagus di telinga demi angka yang tidak mewakili pendengaran — persis pemborosan waktu dan token yang aturan take-pertama-dulu dibuat untuk menghentikannya.
+
+Aturan yang berlaku sejak amendemen ini, menggantikan §11 butir 3 sejauh menyangkut status gerbang:
+
+1. **Persetujuan telinga Adryan atas take pertama adalah vonis akhir.** Take pertama digenerasi, diperiksa fidelitasnya (butir 3), lalu dikirim ke Adryan. Bila ia menyetujui, take itu terkunci selesai — tidak ada undian tambahan, apa pun angka drift dan penutupnya.
+2. **Drift antar-pertiga dan lantai penutup (absolut 5,30 SPS maupun relatif −8%) turun status menjadi pengukuran penasihat:** tetap diukur dan dilaporkan angkanya apa adanya di laporan produksi, tetapi **bukan penggugur** bila telinga Adryan menyetujui. Keduanya hanya menjadi bahan pertimbangan undian tambahan bila Adryan sendiri ragu atau menolak take itu. Cek sambungan antar segmen §5 berstatus sama: dilaporkan, bukan penggugur melawan vonis telinga.
+3. **Fidelitas isi tetap pemeriksaan objektif yang wajib bersih** sebelum take dikirim untuk persetujuan: verifikasi dua lapis §6 (base ketat + medium pada kalimat sengketa, termasuk cek rasio kata ASR penangkap gaya-dibacakan di jalur API). Take yang isinya salah kata, kurang kalimat, atau menyuarakan blok gaya tidak pernah sampai ke telinga Adryan sebagai kandidat; itu cacat isi, bukan soal rasa.
+4. **Larangan ekor tumbal dan micro time-stretch tetap berlaku** (§8.2): audio tetap Orus murni satu take.
+5. Undian tambahan hanya dijalankan bila fidelitas tidak bersih atau telinga Adryan menolak. Perburuan batch sebagai norma tetap mati; §11 butir 1, 2, dan 4 berlaku sejauh tidak bertentangan dengan amendemen ini, dan penerapan terdekatnya (segmen 6, 7, 9) sudah tertutup malam ini tanpa menunggu reset kuota Jumat.
+
+## 13. Amendemen 2026-12-10 malam — Tanpa Audit VO: Satu Generate, Langsung Kirim (dikunci Adryan 2026-12-10 22:40 WIB)
+
+Amendemen ini **menggantikan** ketentuan audit dan gerbang pada §11 (amendemen 22:11 WIB, gerbang wajib sebagai saring) dan §12 (amendemen 22:38 WIB, pengukuran penasihat + fidelitas wajib bersih), beserta ketentuan gerbang yang dirujuknya di §4–§8 sejauh menyangkut penyaringan take. Aturan yang sama berlaku di Wealthnest (amendemen 22:40 WIB di `~/workspace/wealthnest-voice/PROSEDUR-VO-PARALEL.md`). Perintah Adryan persisnya: aturan VO tidak ada audit yang GRIM lakukan; satu generate jadi langsung kirim, ia dengarkan lalu menyetujui.
+
+Aturan yang berlaku sejak amendemen ini, per segmen:
+
+1. **Tidak ada audit VO oleh GRIM sama sekali.** Satu kali generate segmen itu, hasilnya **langsung dikirim ke Adryan** untuk didengarkan. Adryan menyetujui atau menolak; persetujuannya mengunci take segmen itu selesai.
+2. **Bila ditolak, generate lagi satu kali dan kirim lagi.** Begitu seterusnya, satu per satu, sampai Adryan menyetujui. Tidak ada batch 4 take paralel, tidak ada perburuan take, tidak ada eskalasi tambal lokal.
+3. **Tidak ada penyaringan atau pengukuran apa pun sebelum pengiriman:** tidak ada drift antar-pertiga, lantai penutup absolut/relatif, verifikasi fidelitas dua lapis §6, cek rasio kata ASR, cek sambungan antar segmen §5, pita rerata SPS, maupun vonis durasi. Semua gerbang dan pengukuran penasihat dari amendemen sebelumnya gugur sebagai langkah prosedur; angka-angka historisnya (§10–§12) tetap catatan bukti, bukan lagi alat saring. Satu-satunya penilai kualitas VO adalah telinga Adryan.
+4. **Resep generate tetap tidak berubah:** model `gemini-3.8-flash-lite-tts`, suara **Orus**, teks gaya terkunci yang sama untuk semua segmen, varian TTS naskah yang disetujui; jalur **API saat kuota sehat**, **Google AI Studio jalur cadangan resmi saat kuota habis**. Larangan ekor tumbal dan micro time-stretch (§8.2) tetap: audio Orus murni satu take, tanpa suntingan tempo.
+5. Catatan laporan produksi cukup menyebut jalur yang dipakai dan berapa kali generate per segmen sampai disetujui Adryan; tidak ada tabel gerbang VO.
+
+## 14. Putusan konstanta penutup 5,30 (penutupan Fase 2, 2026-12-10 malam)
+
+Kewajiban catat §9 tertutup dengan data video uji utuh: SPS penutup video
+(segmen 12) **6,32 absolut** tercatat; penutup segmen 9 take final terukur
+5,18, di bawah lantai 5,30, tetapi take itu dinilai sempurna oleh telinga
+Adryan dan terkunci atas vonisnya. Putusannya mengikuti amendemen §13
+(tanpa audit VO): konstanta 5,30 **tidak lagi berfungsi sebagai gerbang**;
+ia tetap catatan kalibrasi historis. Tidak ada konstanta pengganti yang
+ditetapkan, karena penilai kualitas VO satu-satunya adalah telinga Adryan.

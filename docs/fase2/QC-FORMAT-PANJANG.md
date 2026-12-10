@@ -57,10 +57,19 @@ Latar (**SUDAH TERBUKTI sebagai pelajaran negatif Wealthnest**): pada produksi #
 
 ### Metode ukur (bisa dijalankan)
 
-1. Identifikasi dari naskah produksi kata pertama yang diucapkan **sesudah** setiap sambungan chunk.
-2. Jalankan ASR (whisper) atas jendela audio ±2 detik di sekitar sambungan pada berkas hasil gabung; ambil timestamp awal kata pertama sesudah sambungan dari keluaran ASR bertimestamp kata.
-3. Bandingkan dengan posisi yang seharusnya menurut peta naskah-ke-timeline (waktu mulai segmen/kalimat itu pada timeline global, dari manifes render + peta VO per segmen).
-4. Selisih = offset sambungan itu. Catat per sambungan di laporan QC.
+**Metode utama: korelasi silang audio hasil gabung melawan `audio.wav`
+sumber komposisi** (revisi 10 Desember 2026 malam, bukti render sementara
+video uji utuh): ambil templat 1 detik dari sumber di sekitar sambungan,
+cari posisinya di berkas final dengan korelasi FFT presisi sampel, selisih
+posisi terhadap posisi seharusnya = offset sambungan. Ukur juga offset
+tunak jauh dari sambungan untuk membedakan geseran sistematis (mis. priming
+AAC +21,33 ms terukur) dari langkah offset di sambungan.
+
+Metode lama (ASR bertimestamp kata vs peta naskah-timeline) **turun menjadi
+sanity check saja**: pada render sementara ia memberi −160/−300/+20 ms
+sementara korelasi membuktikan offset tunak +21,33 ms — derau timestamp
+whisper-base (±100–300 ms) lebih besar dari toleransi 40 ms, jadi metode
+itu tidak mampu menyelesaikan toleransinya sendiri.
 
 ### Toleransi
 
@@ -88,7 +97,7 @@ Status tiap gerbang dicatat **LULUS / GAGAL** oleh pilot pada daftar ini. Gerban
 | G1 | Sapu teks Tingkat A: 10 dtk pertama, semua transisi antarbab + kartu bab, 10 dtk terakhir — tiap ≤0,25 dtk, nol glif cacat/tertindih | Ekstraksi frame `ffmpeg` pada rentang itu, tinjau frame | Adegan |
 | G2 | Sapu teks Tingkat B: tiap 1 dtk + semua frame mapan + setiap pergantian adegan di isi bab, nol glif cacat | Ekstraksi frame `ffmpeg`, tinjau frame | Adegan |
 | G3 | Uji paham bisu per bab lulus (§3) | Stills bab + peninjau tanpa naskah | Bab |
-| G4 | Offset A/V ≤ 40 ms di **setiap** sambungan chunk (§4) | ASR bertimestamp kata vs peta naskah-timeline | Chunk/sambungan |
+| G4 | Offset A/V ≤ 40 ms di **setiap** sambungan chunk (§4) | Korelasi silang vs audio sumber (utama); ASR sanity check | Chunk/sambungan |
 | G5 | Audio sambungan chunk bersih: tidak ada klik dan tidak ada keheningan tak disengaja **> 200 ms** di ±0,5 dtk sekitar setiap sambungan | Inspeksi gelombang audio (`ffmpeg` astats/silencedetect + dengar titik sambung) | Chunk/sambungan |
 | G6 | Kesinambungan warna/font antar-chunk: palet dan font identik di frame mapan terakhir chunk N dan frame mapan pertama chunk N+1 | Bandingkan frame batas tiap pasangan chunk; cek font dari manifes + inspeksi visual | Pasangan chunk |
 | G7 | Durasi total dalam kelas **5–8 menit** (300–480 dtk) | `ffprobe` pada berkas akhir | Video |
@@ -97,7 +106,7 @@ Status tiap gerbang dicatat **LULUS / GAGAL** oleh pilot pada daftar ini. Gerban
 | G10 | Sidik jari struktur satu baris tercatat dan beda dari video sebelumnya (konsep atau ≥3 dari 5 elemen) | Bandingkan baris sidik jari dengan laporan produksi sebelumnya | Video |
 | G11 | Anti-slide pra-render lulus (§6.1) | Peta segmen + spot-check frame berurutan sebelum render penuh | Video (pra-render) |
 | G12 | Kemasan jujur: angka kartu bab = angka isi bab; klaim kartu ⊆ isi bab | Perbandingan teks kartu vs naskah bab | Bab |
-| G13 | VO semua segmen lulus prosedur VO (gerbang SPS, verifikasi dua lapis, cek sambungan antar-segmen) dan SPS penutup video tercatat | Laporan PROSEDUR-VO-FORMAT-PANJANG.md per segmen | Segmen |
+| G13 | VO semua segmen terkunci menurut prosedur VO yang berlaku (sejak amendemen 2026-12-10 22:40 WIB: tanpa audit, persetujuan telinga Adryan) dan SPS penutup video tercatat bila terukur | Laporan PROSEDUR-VO-FORMAT-PANJANG.md per segmen | Segmen |
 | G14 | Level musik di bawah narasi di seluruh video; ducking bekerja dan tidak memompa | Dengar per bab + ukur level relatif segmen bermusik vs narasi | Bab |
 | G15 | Parameter teknis master: 1920×1080, 30 fps, H.264 + AAC | `ffprobe` pada berkas akhir | Video |
 | G16 | Bila ada segmen Remotion atau chunk Kaggle: parameter keluarannya identik dengan chunk HTML (resolusi, fps, codec) dan lulus G6 | `ffprobe` per berkas segmen + G6 | Segmen/chunk |
@@ -127,3 +136,17 @@ Bukti-bukti parsial yang menyentuh gerbang dokumen ini, dicatat agar pilot tidak
 3. **Sesudah gabung:** G8, G9, G4 (semua sambungan), G7, G15.
 4. **Per bab:** G3, G12, G14.
 5. **Tanda tangan akhir:** semua G1–G16 tercatat LULUS, atau pengecualian tertulis yang disetujui eksplisit — tidak ada lulus diam-diam.
+
+### 9.2 Penutupan Fase 2 — video uji utuh final (2026-12-10 malam)
+
+Video uji utuh selesai dirender final (335,632 dtk, 10.068 frame,
+1920×1080) dan QC G1–G16 dijalankan penuh; laporan lengkapnya di
+`bukti-uji-utuh/LAPORAN-PENUTUPAN-FASE2.md`. Ringkas: G1 lulus sesudah
+perbaikan transisi kartu (opak penuh, potong keras), G2 lulus (teks frasa
+dari naskah, angka digit), G4 lulus metode korelasi (offset tunak
++21,33 ms di semua titik ukur, tanpa langkah di sambungan), G5/G6/G7/G8/
+G9/G10/G12/G15 lulus, G11 lulus dengan 3 tahan mapan 2,27–2,53 dtk
+(jangkar bertahan by design), G13 terkunci vonis telinga Adryan menurut
+amendemen tanpa audit, G14 lulus ukur (musik 20,3 dB di bawah narasi),
+G16 tidak berlaku. G3 paham bisu dan pendengaran timbre menunggu vonis
+Adryan, dicatat sebagai penilaian pemilik, bukan kegagalan gerbang.
