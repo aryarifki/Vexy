@@ -1,0 +1,5 @@
+DURATION=62.4 render=20.8s canvas={'w': 1280, 'h': 720}
+CHUNK: [0.0, 20.8) frame=624 fps=30
+SKALA: 1.5x 1280x720 -> 1920x1080 (lanczos)
+SELESAI: /home/hatch/workspace/vexy/fase2/bukti-1080p/chunk1-1080p.mp4
+ELAPSED_SECONDS=339.91

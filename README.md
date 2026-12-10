@@ -59,7 +59,17 @@ studio. Gudang bahannya terpisah di repo
 | `studio/REGISTRI-GAYA.md` | Registri seluruh 62 gaya: keluarga, medium, aspek bawaan, status, cara memanggil. Dibangun oleh `studio/bangun_registri.py`. |
 | `studio/gaya-port/` | Hasil porting gaya vertikal ke 16:9 (saat ini: 28 Timeline Rail, lengkap dengan skrip portingnya). |
 | `uji-huashu/` | Artefak uji penentu huashu: tabel shot, spec adegan, catatan penyerahan resmi, dan laporan QA. |
+| `bukti/` | Arsip bukti pengujian pipa render: catatan, log, dan berkas hasil tiap uji. Indeksnya di `bukti/README.md`. |
+| `previews/` | Contoh hasil render seluruh 62 gaya dari uji asap pipa HyperFrames (`gaya-NN.mp4` + poster `gaya-NN.jpg`). |
 | `LICENSE` | Apache License 2.0. |
+
+## Bukti pengujian
+
+Klaim teknis repo ini (master 1080p dua jalan, prosedur VO format
+panjang, perbandingan mesin render, sampai putusan negatif render
+Kaggle) dibuktikan oleh pengujian nyata yang catatan dan berkas
+hasilnya disimpan di folder [`bukti/`](bukti/README.md), lengkap dengan
+hasil negatif dan pekerjaan yang terhenti, apa adanya.
 
 ## Catatan reproduksi
 
@@ -67,5 +77,7 @@ studio. Gudang bahannya terpisah di repo
   ±9 MB) **tidak ikut repo ini** karena jalur push repo ini khusus teks;
   font dibangun ulang secara lokal oleh `studio/harness/vendor/unduh_vendor.py`
   dan dipetakan oleh `fonts-map.json` yang ikut terbit.
-- Media hasil render (`*.mp4`, folder `studio/render-keluar/`) tidak disimpan
-  di repo; lihat `.gitignore`.
+- Media hasil render produksi (`*.mp4`, folder `studio/render-keluar/`)
+  tidak disimpan di repo; lihat `.gitignore`. Pengecualian yang disengaja:
+  pratinjau uji asap 62 gaya di `previews/` dan berkas hasil pengujian di
+  `bukti/` memang diterbitkan sebagai contoh dan arsip bukti.

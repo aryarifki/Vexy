@@ -1,0 +1,6 @@
+DURATION=20.8 render=15.0s canvas={'w': 1920, 'h': 1080}
+CHUNK: [0.0, 15.0) frame=450 fps=30
+SELESAI: /home/hatch/workspace/vexy/fase2/bukti-jalan-b/chunk-jalan-b.mp4
+EXIT=0
+ELAPSED_SECONDS=272.20
+DETIK_RENDER_PER_DETIK_VIDEO=18.15

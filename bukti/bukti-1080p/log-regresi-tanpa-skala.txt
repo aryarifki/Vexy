@@ -1,0 +1,7 @@
+DURATION=62.4 render=2.0s canvas={'w': 1280, 'h': 720}
+SELESAI: /tmp/regresi-tanpa-skala.mp4
+codec_name=h264
+width=1280
+height=720
+nb_frames=60
+duration=2.000000
