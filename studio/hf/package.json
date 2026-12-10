@@ -1,0 +1,1 @@
+{"dependencies":{"hyperframes":"0.10.29"},"description":"Pipa render produksi Vexy berbasis HyperFrames (pengganti harness render.py sejak 2026-12-10).","name":"vexy-studio-hf","private":true,"version":"1.0.0"}

@@ -166,3 +166,71 @@ Dicatat agar tidak dibangun ulang dan tidak tertukar perannya.
 - Peran: **cadangan presisi data** — segmen grafik padat angka (deret data, perbandingan, tabel bergerak) yang menuntut ketepatan nilai dan posisi yang menjadi kekuatan Remotion sebagai tulang punggung.
 - Segmen Remotion masuk timeline yang sama: keluaran segmennya diperlakukan setara chunk (parameter identik 1920×1080 30 fps, audio mengikuti irisan timeline global) dan tunduk pada QC yang sama, termasuk gerbang kesinambungan antar-chunk.
 - Tidak ada pembangunan ulang Remotion maupun huashu dalam Fase 2; keduanya dipakai sebagaimana adanya.
+
+## 8. Keputusan Migrasi Mesin Render — HyperFrames (10 Desember 2026)
+
+**KEPUTUSAN ADRYAN, SUDAH DIEKSEKUSI.** Mesin render Project Vexy
+berpindah dari harness studio (`render.py`) ke **HyperFrames 0.10.29**
+lewat pipa baru `studio/hf/` (`bangun.py` + `audio.py` + `render.py`).
+Seluruh isi repo Vexy-Skills wajib berjalan di pipa baru **tanpa
+pengecualian** — dan terbukti berjalan (lihat bukti di bawah). Bagian
+§1–§7 dokumen ini adalah arsitektur era harness; yang tetap berlaku
+dari sana adalah kontrak chunk (§2 semantik irisan, kini dipenuhi
+fasilitas resmi `hyperframes render --start/--end`), aturan gabung
+(§3, `gabung.py` tetap hidup), dan disiplin manifes (§5).
+
+### 8.1 Bukti per keluarga
+
+Uji A/B dan uji per keluarga (`uji-hyperframes/LAPORAN.md` +
+`LAPORAN-KELUARGA.md`), pekerjaan identik di VM yang sama:
+
+| Keluarga | Wakil | Waktu HF vs harness | Hasil |
+|---|---|---|---|
+| K1 canvas 16:9 | 02 (chunk 20,8 dtk) | 94–95 dtk vs 187 dtk (±2×) | deterministik 624/624 frame; SSIM 0,9752 |
+| K1 canvas 16:9 | 05 Data Story | 54–56 dtk vs 78,2 dtk (1,44×) | deterministik 624/624 |
+| K2 vertikal (panggung) | 28 ke 1920×1080 | 53,6 dtk vs 60,5 dtk (1,13×) | padanan mode panggung bersih |
+| K3 three.js WebGL | 15 Glass Icons | 70,5 dtk vs 90,9 dtk (1,29×) | WebGL/SwiftShader berjalan utuh |
+| K4 komposit media | 06 Warm Canvas | 48,9 dtk vs 36,7 dtk (0,75×) | satu-satunya keluarga di mana harness lebih cepat |
+
+Uji asap pipa produksi atas **ke-62 gaya tanpa kecuali**
+(`studio/hf/TABEL-UJI-ASAP-62.md`): **62/62 BERJALAN** — K1 6/6,
+K2 29/29, K3 14/14, K4 13/13; total waktu render asap terukur
+8.813,7 dtk di bawah beban empat worker paralel (angka bukti
+berjalan, bukan tolok ukur kecepatan). Porting terotomatisasi:
+kode adegan diekstrak byte-per-byte + blok kabel hf-seek ±23 baris
+per gaya; dua perbaikan lapisan porting yang ditemukan selama
+migrasi adalah intersepsi request pada pra-render audio (halaman
+asli tidak lagi bergantung CDN) dan penggantian nama fungsi kabel
+menjadi `hfRenderAt` (tabrakan nama dengan fungsi adegan gaya 07).
+
+Jalur footage K4 **dibuktikan, bukan diasumsikan**: klip uji sebagai
+A-roll pada trek video + canvas mode OVERLAY (gaya 06) menghasilkan
+dua render dengan **300/300 frame identik (framemd5)**, bahkan MD5
+berkas sama persis — berjalan deterministik.
+
+### 8.2 Status harness lama
+
+- `render.py` **DIPENSIUNKAN** sebagai mesin render (penanda besar
+  di `studio/harness/README.md`); berkas dipertahankan sebagai arsip,
+  tidak dihapus.
+- `gabung.py` **tetap hidup**: penyambung + verifikator chunk pipa
+  HyperFrames, dipanggil lewat `studio/hf/render.py gabung`; aturan
+  §3 (audio wajib re-encode AAC, verifikasi total frame + durasi)
+  tetap berlaku penuh.
+- `vendor/` (three.js r128 + font Google lokal) tetap dipakai
+  pembangun komposisi hf.
+- Konsekuensi lintas mesin yang tercatat sejak uji A/B: keluaran
+  HyperFrames dan harness **tidak bit-identik** (beda tekstur grain
+  level piksel antar build Chromium), jadi chunk dari dua mesin tidak
+  dicampur dalam satu film; di dalam pipa HyperFrames sendiri
+  determinisme run-ke-run penuh.
+
+### 8.3 Aset pratinjau
+
+Hasil render ke-62 gaya menjadi aset pratinjau repo
+(`previews/gaya-NN.mp4` + `previews/gaya-NN.jpg`, 124 berkas,
+106 MB, dari keluaran uji asap §8.1) dan `REGISTRI-GAYA.md`
+menautkannya per gaya sebagai galeri. Berkas biner diterbitkan lewat
+jalur git sungguhan (relai deb-arya), bukan push-files yang terbukti
+mengorupsi biner.
+

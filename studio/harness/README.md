@@ -1,4 +1,20 @@
-# Harness Render Gaya HTML — Vexy Studio
+> # ⚠ DIPENSIUNKAN SEBAGAI MESIN RENDER — 10 Desember 2026
+>
+> Per keputusan Adryan (10 Desember 2026), `render.py` di folder ini
+> **tidak lagi dipakai produksi**. Mesin render resmi Project Vexy
+> sekarang **HyperFrames** lewat pipa baru di `studio/hf/` (lihat
+> `studio/hf/README.md`); ke-62 gaya sudah diuji berjalan di sana
+> (`studio/hf/TABEL-UJI-ASAP-62.md`). Berkas ini dipertahankan sebagai
+> arsip yang tertanda jelas, bukan dihapus.
+>
+> **Yang tetap hidup dari folder ini:** `gabung.py` — tetap menjadi
+> penyambung + verifikator chunk untuk pipa HyperFrames (dipanggil
+> lewat `studio/hf/render.py gabung`), dan folder `vendor/` (three.js
+> r128 + font Google lokal) yang tetap dipakai pembangun komposisi
+> hf. Dokumentasi di bawah ini adalah dokumentasi harness lama,
+> dipertahankan untuk catatan sejarah dan untuk `gabung.py`.
+
+# Harness Render Gaya HTML — Vexy Studio (ARSIP)
 
 Mengubah folder gaya dari pustaka Vexy-Skills (satu `source.html` + `style.json`)
 menjadi **MP4 16:9**, sepenuhnya lokal. Inilah yang membuat ke-62 gaya bisa dipakai:
