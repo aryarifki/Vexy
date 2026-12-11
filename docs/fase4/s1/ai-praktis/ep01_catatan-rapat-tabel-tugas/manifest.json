@@ -1,0 +1,72 @@
+{
+ "episode_id": "ep01_catatan-rapat-tabel-tugas",
+ "niche": "ai-praktis",
+ "title": "Catatan Rapat Jadi Tabel Tugas",
+ "created_at": "2026-12-11T10:31:54.628582+00:00",
+ "status": "s1-lulus-vonis-adryan-2026-12-11-1740-wib",
+ "master_spec": {
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "video_codec": "h264",
+  "profile": "high",
+  "audio_sr": 48000,
+  "timescale_note": "15360 dicatat sebagai profil; BUKAN gerbang. gabung.py hanya memeriksa codec/lebar/tinggi/fps identik antar-chunk."
+ },
+ "timeline": {
+  "path": "00_plan/TIMELINE.json",
+  "sha256": "2592006eb2f9fe6faa356321ecb307f53af82a971518d7ecd597e13981aa9f17"
+ },
+ "audio": {
+  "vo_wav": "01_audio/VO.wav",
+  "mix_wav": "01_audio/mix.wav",
+  "mix_sha256": "70bcb0840aac3286de8485c19a7273346f57064ea1df69f8c1e63c20017d2c41",
+  "duration_sec": 22.6,
+  "voice": "Achird draf belum terkunci",
+  "generate": "satu generate tanpa audit kualitas"
+ },
+ "chunks": [
+  {
+   "id": "contoh-s1",
+   "engine": "hyperframes",
+   "style": "04-software-walkthrough+03-clean-tech",
+   "start_sec": 0,
+   "end_sec": 22.6,
+   "expected_frames": 678,
+   "path": "03_chunks/contoh-s1.mp4",
+   "output_sha256": "2049bb7e5725ba5748f680b726a8639ccdae310632b8d3d711b509b8fa81b88e",
+   "status": "s1-lulus-vonis"
+  }
+ ],
+ "qc_gates": {
+  "kepala_vo_bocor": "BERSIH (ASR transkrip pertama langsung naskah)",
+  "beat_alignment": "onset kata nyata, visual memimpin ~0,25 dtk",
+  "S1": "LULUS vonis Adryan 2026-12-11 17:40 WIB",
+  "G15_master": "1920x1080 30fps h264+aac",
+  "loudness_lufs": -14.16,
+  "true_peak_dbtp": -1.23,
+  "durasi": "22,60 dtk dalam kelas S1 15-30 dtk"
+ },
+ "retention": {
+  "prune_intermediate_after_published_days": 14,
+  "prune_scope": [
+   "03_chunks",
+   "01_audio/takes",
+   "04_qc frames"
+  ],
+  "never_auto_delete": [
+   "00_plan",
+   "02_assets",
+   "05_publish",
+   "manifest.json",
+   "arsip Drive"
+  ],
+  "published_at": null
+ },
+ "cold_archive": {
+  "provider": "google-drive",
+  "folder_name": "Vexy-Artifacts-Arsip",
+  "folder_url": "https://drive.google.com/drive/folders/1eIJbwkXpF9ZBmXdhEi-NUo8tC3HEEu7K",
+  "note": "Aset & master episode terbit diarsipkan ke sini dari daftar eksplisit; tidak ada unggah biner besar otomatis."
+ }
+}

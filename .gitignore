@@ -1,18 +1,3 @@
-# Cache & dependensi lokal
-.cache/
-__pycache__/
-node_modules/
-venv/
-ms-playwright/
-
-# Keluaran render (media tidak disimpan di repo)
-studio/render-keluar/
-*.mp4
-
-# Font biner vendor — dibangun ulang lokal oleh studio/harness/vendor/unduh_vendor.py
-studio/harness/vendor/fonts/
-
-# Clone audit (isi repo Vexy-Skills, bukan repo ini)
-audit-vexy-skills/
-Vexy-Skills-work/
-paket-push/
+# Artifacts produksi per-episode: biner & intermediate tidak masuk Git.
+artifacts/*
+!artifacts/README.md

@@ -1,0 +1,72 @@
+{
+ "episode_id": "ep01_ketukan-sumur-tua",
+ "niche": "misteri-horor",
+ "title": "Ketukan dari Sumur Tua",
+ "created_at": "2026-12-11T10:54:41.514286+00:00",
+ "status": "s1-lulus-vonis-adryan-2026-12-11-18:08-wib",
+ "master_spec": {
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "video_codec": "h264",
+  "profile": "high",
+  "audio_sr": 48000,
+  "timescale_note": "15360 dicatat sebagai profil; BUKAN gerbang. gabung.py hanya memeriksa codec/lebar/tinggi/fps identik antar-chunk."
+ },
+ "timeline": {
+  "path": "00_plan/TIMELINE.json",
+  "sha256": "1180d7bb362b7ef2490d2079f1dd28b296309e914383e76615eff576077adf9a"
+ },
+ "audio": {
+  "vo_wav": "01_audio/VO.wav",
+  "mix_wav": "01_audio/mix.wav",
+  "mix_sha256": "2f70225ea283f1180c278b32327da8689423c0f9e4f78529e7565ba3e6f9c297",
+  "duration_sec": 33.15,
+  "voice": "Algieba terkunci beserta persona tempo",
+  "generate": "satu generate tanpa audit kualitas"
+ },
+ "chunks": [
+  {
+   "id": "contoh-s1",
+   "engine": "hyperframes",
+   "style": "58-shadow-puppets+59-visual-novel",
+   "start_sec": 0,
+   "end_sec": 33.15,
+   "expected_frames": 995,
+   "path": "03_chunks/contoh-s1-v2.mp4",
+   "output_sha256": "ffaa4eda94f56582663d10fc592a9db197a7adf6d161aa5eebf31058d4d82805",
+   "status": "qc_pass-s1-lulus"
+  }
+ ],
+ "qc_gates": {
+  "kepala_vo_bocor": "BERSIH (ASR langsung 'Setiap malam')",
+  "beat_alignment": "onset kata nyata, visual memimpin ~0,25 dtk",
+  "S1": "LULUS vonis Adryan 2026-12-11 18:08 WIB",
+  "G15_master": "1920x1080 30fps h264+aac 995 frame",
+  "loudness_lufs": -17.26,
+  "true_peak_dbtp": -5.75,
+  "durasi": "33,17 dtk melebihi kelas S1 15-30 dtk"
+ },
+ "retention": {
+  "prune_intermediate_after_published_days": 14,
+  "prune_scope": [
+   "03_chunks",
+   "01_audio/takes",
+   "04_qc frames"
+  ],
+  "never_auto_delete": [
+   "00_plan",
+   "02_assets",
+   "05_publish",
+   "manifest.json",
+   "arsip Drive"
+  ],
+  "published_at": null
+ },
+ "cold_archive": {
+  "provider": "google-drive",
+  "folder_name": "Vexy-Artifacts-Arsip",
+  "folder_url": "https://drive.google.com/drive/folders/1eIJbwkXpF9ZBmXdhEi-NUo8tC3HEEu7K",
+  "note": "Aset & master episode terbit diarsipkan ke sini dari daftar eksplisit; tidak ada unggah biner besar otomatis."
+ }
+}

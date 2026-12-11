@@ -76,12 +76,12 @@ tidak menstabilkan lima lainnya, walau pipanya sama.
 
 | Niche | S1 contoh gaya | S2 video uji utuh | S3 QC | S4 beban terukur | S5 vonis | Status |
 |---|---|---|---|---|---|---|
-| 1 Anatomi Pasar | Sebagian: gaya 05 + 63 lolos vonis sebagai bahasa dokumenter data, belum sebagai bahasa Anatomi Pasar | Belum: belum ada video uji niche ini | Belum | Belum | Belum | **Belum stabil** — fondasi terdekat |
-| 2 Dokumenter sejarah non-ekonomi | Ya untuk formatnya: contoh gaya 05 divonis dokumenter; pilot sejarah uang kertas lolos vonis layak kanal | Ya untuk format dokumenter (pilot 437,13 dtk, 13.114 frame), tetapi topiknya sejarah ekonomi, bukan niche ini | Ya pada pilot (offset 0,00–0,02 ms di 10 titik, tanpa frame slide) | Sebagian dari pilot | Ya untuk format, belum untuk niche non-ekonomi | **Format terbukti, niche belum stabil** |
-| 3 Dongeng animasi misteri & horor | Belum | Belum | Belum | Belum | Belum | **Belum stabil** — paling jauh |
-| 4 Forensik hukum & data publik | Belum | Belum | Belum | Belum | Belum | **Belum stabil** |
-| 5 AI praktis bisnis & produktivitas | Belum (gaya 03/04 baru lolos uji asap registri) | Belum | Belum | Belum | Belum | **Belum stabil** |
-| 6 Psikologi & filsafat praktis | Belum | Belum | Belum | Belum | Belum | **Belum stabil** |
+| 1 Anatomi Pasar | **Lulus vonis Adryan 2026-12-11 16:57 WIB**: contoh S1 Market Tape 28,60 dtk disetujui | Belum: belum ada video uji niche ini | Belum | Belum | Belum | **Belum stabil** — S1 lulus, S2–S5 belum |
+| 2 Dokumenter sejarah non-ekonomi | Ya untuk formatnya: contoh gaya 05 divonis dokumenter; pilot sejarah uang kertas lolos vonis layak kanal | Ya untuk format dokumenter (pilot 437,13 dtk, 13.114 frame), tetapi topiknya sejarah ekonomi, bukan niche ini | Ya pada pilot (offset 0,00–0,02 ms di 10 titik, tanpa frame slide) | Sebagian dari pilot | Ya untuk format, belum untuk niche non-ekonomi | **Format terbukti, niche belum stabil** — S1 contoh Tambora Vox-Documentary v3 sinkron menunggu perbandingan hasil agen Adryan, belum divonis |
+| 3 Dongeng animasi misteri & horor | **Lulus vonis Adryan 2026-12-11 18:08 WIB**: contoh S1 Shadow Puppets + Visual Novel 33,17 dtk disetujui; suara Algieba terkunci | Belum | Belum | Belum | Belum | **Belum stabil** — S1 lulus, S2–S5 belum |
+| 4 Forensik hukum & data publik | **Lulus vonis Adryan 2026-12-11 17:54 WIB**: contoh S1 Evidence Board + Timeline Rail 28,40 dtk disetujui; suara Kore tetap draf belum terkunci | Belum | Belum | Belum | Belum | **Belum stabil** |
+| 5 AI praktis bisnis & produktivitas | **Lulus vonis Adryan 2026-12-11 17:40 WIB**: contoh S1 Software Walkthrough + Clean Tech 22,60 dtk disetujui; suara Achird tetap draf belum terkunci | Belum | Belum | Belum | Belum | **Belum stabil** — S1 lulus, S2–S5 belum |
+| 6 Psikologi & filsafat praktis | **Lulus vonis Adryan 2026-12-11 17:30 WIB**: contoh S1 Quote Cinema + Storybook 31,71 dtk disetujui; suara Sulafat tetap draf belum terkunci | Belum | Belum | Belum | Belum | **Belum stabil** — S1 lulus, S2–S5 belum |
 
 Yang **sudah terbukti bersama** dan tidak perlu dibuktikan ulang per
 niche: pipa HyperFrames `studio/hf/` merender 62 gaya registri (uji
@@ -302,9 +302,41 @@ revisi v1.1 dari audit. QC khusus niche (§4–§9)
 | G19 | Satu timeline JSON; selisih cue gambar/bunyi pada hit point = 0 ms |
 | G20 | QC vertikal 9:16 Short corong: safe zone UI Shorts bersih (rail kanan dan bawah bebas teks/angka penting, disiplin vertikal Wealthnest), hook ≤ 3 detik, caption terbaca di layar ponsel |
 
+**Gerbang sinkron VO–beat umum (terkunci 2026-12-11, insiden
+Tambora, berlaku semua niche dan semua mesin render, bukan hanya
+Vox-Documentary):** (1) kepala setiap take VO dicek transkrip ASR
+detik awalnya sebelum campuran untuk kebocoran instruksi gaya TTS
+yang ikut terucap; ini cek kebocoran, bukan audit kualitas take,
+aturan satu generate tanpa audit tidak berubah; segmen bocor dibuang
+di titik hening sebelum narasi mulai, tanpa generate ulang.
+(2) Beat/cue visual wajib diturunkan dari alignment kata/kalimat
+VO yang sebenarnya; beat durasi seragam dilarang di semua gaya.
+(3) QC onset kalimat terhadap titik potong visual sebelum kirim;
+potong visual memimpin kata kuncinya sekitar 0,25 detik.
+G4 hanya mengukur offset sambungan chunk dan G19 hanya kesamaan
+cue antar-mesin, keduanya tidak menggantikan gerbang ini.
+
 Urutan menjalankan: pra-render G11/G10/G17/G18/G19 → per chunk
 G6/G5/G1/G2 → sesudah gabung G8/G9/G4/G7/G15 → per bab G3/G12/G14 →
 Short corong G20 → tanda tangan akhir semua gerbang tercatat.
+
+---
+
+### Peta gaya terkunci per niche (keputusan Adryan 2026-12-11 16:42 WIB)
+
+Tiap niche mempunyai tulang punggung gaya sendiri; gaya pendukung
+dipinjam untuk beat tertentu, bukan mengganti identitas niche.
+Peta ini mengunci pilihan gaya, bukan menyatakan S1 niche mana pun
+lulus: contoh gaya tiap niche tetap menunggu vonis Adryan.
+
+| Niche | Tulang punggung | Pendukung |
+|---|---|---|
+| Dokumenter sejarah non-ekonomi | Vox-Documentary hybrid (rekonstruksi sinematik) | HyperFrames/GSAP/three r187/sculta untuk peta, medan, skala, mekanisme, data; 05/63/27/28/56 lapisan arsip |
+| Anatomi Pasar | 37 Market Tape + 05 Data Story | 30 Evidence Board forensik kasus, 63 Meja Cahaya Arsip dokumen, 28 Timeline Rail kronologi, 34 Swiss Grid tabel; sculta objek pasar dibedah |
+| Dongeng misteri & horor | 58 Shadow Puppets + 59 Visual Novel | Rekonstruksi sinematik Vox adegan manusia, 61 Woodcut Tale, 31 Storybook gelap, 57 VHS Camcorder, 30 Evidence Board penyelidikan |
+| Forensik Hukum & Data Publik | 30 Evidence Board + 28 Timeline Rail | 27 Parchment Map wilayah, 05 Data Story angka publik, 63 Meja Cahaya Arsip, 34 Swiss Grid |
+| AI praktis bisnis & produktivitas | 04 Software Walkthrough + 03 Clean Tech | 21 Product Turntable alat, 01 Creator Motion Graphics, 24 Blueprint arsitektur alur, 33 Terminal momen perintah |
+| Psikologi & filsafat praktis | 45 Quote Cinema + 31 Storybook | 08 Clay Diorama metafora benda nyata, 02 Chalk Talk penjelasan, 43 Myth or Fact klaim diuji, 34 Swiss Grid distribusi eksperimen |
 
 ---
 
@@ -319,10 +351,9 @@ rencana 90 hari); seksi ini menetapkan sistem produksinya.
   niche ini, lebih panjang dari kelas dasar 5–8 menit demi jam tayang
   dan mid-roll; konsekuensinya bab 6–10, segmen 20–35). Satu video
   per minggu saat berjalan.
-- **Gaya visual:** bahasa meja arsip data — **05 Data Story** dan
-  **63 Meja Cahaya Arsip** sebagai tulang punggung (keduanya lolos
-  vonis sebagai bahasa dokumenter), **37 Market Tape** untuk lapisan
-  tape/harga, **30 Evidence Board** untuk bab forensik kasus,
+- **Gaya visual terkunci:** **37 Market Tape + 05 Data Story**
+  sebagai tulang punggung (peta gaya 2026-12-11 16:42 WIB),
+  **63 Meja Cahaya Arsip** dokumen, **30 Evidence Board** bab forensik kasus,
   **28 Timeline Rail** untuk kronologi aksi korporasi, **34 Swiss
   Grid** untuk tabel distribusi yang harus dingin dan terbaca.
   Identitas strategi: editorial-investigatif gelap `#111418`, aksen
@@ -399,6 +430,47 @@ rencana 90 hari); seksi ini menetapkan sistem produksinya.
 Sejarah yang lainnya: peristiwa, tokoh, teknologi, perang, kota,
 peradaban — bukan sejarah ekonomi/uang. Formatnya yang paling
 terbukti di Vexy; niche-nya yang belum.
+
+- **Pola hybrid terkunci (keputusan Adryan 2026-12-11 15:40 WIB):**
+  Vox-Documentary (repo Adryan `aryarifki/Vox-Documentary`) adalah
+  tulang punggung editorial dan visual rekonstruksi sinematik niche
+  ini: struktur hook, beat visual 4–5 detik terkunci gagasan narasi,
+  mini-turn, riset per klaim, kartu kontinuitas, QC anakronisme, dan
+  disiplin cue/mixing suara. HyperFrames, GSAP, three r187, dan
+  sculta menangani peta, medan, skala, mekanisme, garis waktu, dan
+  data. Chunk kedua jalur disambung profil master yang sama
+  (1920×1080, 30 fps) dan diverifikasi frame eksak. Teks layar
+  minimal berbasis fakta, bukan nol teks mutlak: label rekonstruksi,
+  tanggal, dan nama tempat tampil bila membawa fakta yang tidak
+  terbaca dari gambar; teks dekoratif dilarang. VO tetap suara niche
+  Gemini satu generate tanpa audit; VO Kokoro/Parler/ElevenLabs dari
+  Vox tidak diadopsi. Aset musik/SFX bawaan Vox tidak dipakai
+  sebelum lisensinya terverifikasi per berkas; skor orisinal dan
+  real-sfx/earshot tetap jalur produksi.
+- **Gerbang sinkron VO–beat (terkunci 2026-12-11, insiden Tambora
+  v1/v2):** (1) Kepala VO wajib dicek transkrip ASR detik awal
+  sebelum campuran untuk kebocoran instruksi gaya TTS yang ikut
+  terucap; ini cek kebocoran, bukan audit kualitas take, aturan satu
+  generate tanpa audit tidak berubah. Kepala bocor dibuang di titik
+  hening sebelum kalimat pertama, bukan ditutup pad. (2) Beat visual
+  wajib diturunkan dari alignment kata/kalimat VO yang sebenarnya
+  (align.py/WORDS.tsv, dijangkar silence-detect), dilarang durasi
+  beat seragam; potong visual memimpin kata kunci beat sekitar
+  0,2–0,3 detik. (3) QC sinkron sebelum kirim: onset kalimat hasil
+  ASR pada berkas final dibandingkan titik potong beat, selisih
+  dicatat di laporan produksi; beat yang gambarnya tidak cocok
+  dengan kalimat yang sedang diucapkan = gagal, render ulang.
+- **Folder artifact kontinuitas (ASUMSI, menunggu koreksi Adryan):**
+  struktur persis folder artifact Adryan belum dijelaskan, jadi
+  struktur wajar berikut dipakai sementara per produksi di
+  `artifact-<produksi>/`: `STYLE_LOCK.md` (palet, lensa, cahaya,
+  grain, larangan), `TOKOH.md` + gambar referensi tokoh berulang,
+  `KOSTUM.md`, `LOKASI.md` + referensi lokasi, `ERA.md` (material
+  culture, arsitektur, teknologi yang boleh/tidak boleh tampil),
+  `PROMPT-PER-BEAT.md`, dan gambar terpilih per beat. Setiap prompt
+  generate wajib mengacu kartu yang relevan; gambar diperiksa
+  anakronisme, huruf palsu, dan konsistensi sebelum render. Struktur
+  ini asumsi GRIM dari repo Vox, bukan pola Adryan yang terkonfirmasi.
 
 - **Format dan durasi:** long-form 16:9, **8–14 menit** (kelas G7
   niche ini; pilot 7 menit 17 detik membuktikan ujung bawahnya,
@@ -477,10 +549,11 @@ bukan data yang ditampilkan.
   (kelas G7 niche ini), satu cerita utuh per video atau seri
   bersambung dengan akhir bab menggantung yang jujur. Satu video per
   minggu saat berjalan; seri pendek 2–3 bagian untuk cerita besar.
-- **Gaya visual:** **58 Shadow Puppets** (resonansi Indonesia
-  terkuat, bayangan adalah bahasa horor alami), **61 Woodcut Tale**
-  ukiran gelap, **31 Storybook** varian gelap, **59 Visual Novel**
-  untuk misteri dialog, **57 VHS Camcorder** lapisan rekaman
+- **Gaya visual terkunci:** **58 Shadow Puppets + 59 Visual Novel**
+  sebagai tulang punggung (peta gaya 2026-12-11 16:42 WIB; resonansi
+  Indonesia terkuat, bayangan bahasa horor alami), rekonstruksi
+  sinematik Vox adegan manusia, **61 Woodcut Tale** ukiran gelap,
+  **31 Storybook** varian gelap, **57 VHS Camcorder** lapisan rekaman
   ditemukan, **30 Evidence Board** untuk misteri penyelidikan,
   **26 Comic Panels** untuk ritme panel tegang. **Contoh gaya baru
   yang wajib dibuktikan sebelum apa pun:** satu contoh 15–30 detik
@@ -581,10 +654,10 @@ anggaran, dan putusannya. Pagar §7 berlaku penuh.
 - **Format dan durasi:** long-form 16:9, **10–16 menit** (kelas G7
   niche ini). Satu video per minggu saat berjalan; topik mengikuti
   isu publik yang berumur panjang, bukan kejar berita hari ini.
-- **Gaya visual:** **30 Evidence Board** papan bukti, **63 Meja
-  Cahaya Arsip** dokumen resmi dibaca tembus cahaya, **05 Data
-  Story** distribusi data publik, **34 Swiss Grid** tabel dingin,
-  **28 Timeline Rail** kronologi kebijakan, **52 Headline Backdrop**
+- **Gaya visual terkunci:** **30 Evidence Board + 28 Timeline Rail**
+  sebagai tulang punggung (peta gaya 2026-12-11 16:42 WIB),
+  **27 Parchment Map** wilayah, **05 Data Story** angka publik,
+  **63 Meja Cahaya Arsip** dokumen resmi, **34 Swiss Grid** tabel dingin, **52 Headline Backdrop**
   dan **46 Breaking Desk** hanya sebagai lapisan kutipan berita
   berlabel sumber, bukan bahasa utama. **Contoh gaya baru yang
   perlu dibuktikan:** satu contoh 15–30 detik "meja bukti publik"
@@ -661,8 +734,9 @@ pencarian evergreen; penonton datang membawa masalah.
   niche ini), satu masalah → satu alur kerja selesai per video.
   Satu sampai dua video per minggu saat berjalan; niche ini yang
   paling ringan risetnya dan paling cepat basi alatnya.
-- **Gaya visual:** **04 Software Walkthrough** layar dan UI,
-  **03 Clean Tech** tipografi bersih, **01 Creator Motion Graphics**
+- **Gaya visual terkunci:** **04 Software Walkthrough + 03 Clean Tech**
+  sebagai tulang punggung (peta gaya 2026-12-11 16:42 WIB),
+  **21 Product Turntable** alat, **01 Creator Motion Graphics**
   untuk pembuka dan ringkasan, **24 Blueprint** untuk arsitektur
   alur, **23 Marker Board** untuk penjelasan konsep, **33 Terminal**
   hanya untuk momen perintah yang memang perlu dilihat. Rekaman
@@ -733,12 +807,11 @@ khotbah kalau buktinya tipis.
 - **Format dan durasi:** long-form 16:9, **8–14 menit** (kelas G7
   niche ini), satu bias/pertanyaan per video. Satu video per minggu
   saat berjalan.
-- **Gaya visual:** **02 Chalk Talk** gambar tangan penjelasan,
-  **07 Pop Info** ilustrasi ringan, **43 Myth or Fact** untuk klaim
-  populer yang diuji, **45 Quote Cinema** hanya sebagai aksen
-  penutup bukan isi, **31 Storybook** untuk perumpamaan, **34 Swiss
-  Grid** untuk distribusi hasil eksperimen, **35 Math Canvas** untuk
-  probabilitas yang digambar. **Contoh gaya baru yang perlu
+- **Gaya visual terkunci:** **45 Quote Cinema + 31 Storybook**
+  sebagai tulang punggung (peta gaya 2026-12-11 16:42 WIB),
+  **08 Clay Diorama** metafora benda nyata, **02 Chalk Talk**
+  penjelasan, **43 Myth or Fact** klaim diuji, **34 Swiss Grid**
+  distribusi eksperimen, **35 Math Canvas** probabilitas digambar. **Contoh gaya baru yang perlu
   dibuktikan:** satu contoh 15–30 detik eksperimen pikiran yang
   dimainkan visual (penonton ikut memilih, lalu distribusi jawaban
   dibuka) berdampingan dengan gaya 02 polos, vonis Adryan.

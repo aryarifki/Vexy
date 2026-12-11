@@ -1,0 +1,72 @@
+{
+ "episode_id": "ep01_rencana-jika-maka",
+ "niche": "psikologi-filsafat",
+ "title": "Jangan Hanya Memilih Tujuan",
+ "created_at": "2026-12-11T09:58:20.947960+00:00",
+ "status": "s1-lulus-vonis-adryan-2026-12-11-1730-wib",
+ "master_spec": {
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "video_codec": "h264",
+  "profile": "high",
+  "audio_sr": 48000,
+  "timescale_note": "15360 dicatat sebagai profil; BUKAN gerbang. gabung.py hanya memeriksa codec/lebar/tinggi/fps identik antar-chunk."
+ },
+ "timeline": {
+  "path": "00_plan/TIMELINE.json",
+  "sha256": "20d2ce3907dff1c00a288ee0f6936168daa505b2a6e910c913395b68a0837a01"
+ },
+ "audio": {
+  "vo_wav": "01_audio/VO.wav",
+  "mix_wav": "01_audio/mix.wav",
+  "mix_sha256": "be5e1da51c68880b581064dcfea1fa52132585c63819456f9de718e4113141eb",
+  "duration_sec": 31.71,
+  "voice": "Sulafat draf belum terkunci",
+  "generate": "satu generate tanpa audit kualitas"
+ },
+ "chunks": [
+  {
+   "id": "contoh-s1",
+   "engine": "hyperframes",
+   "style": "45-quote-cinema+31-storybook",
+   "start_sec": 0,
+   "end_sec": 31.71,
+   "expected_frames": 951,
+   "path": "03_chunks/contoh-s1.mp4",
+   "output_sha256": "b853a3c525071c14022a9ddd3270b8fd04ddcf06906d2630d0a0d693da5c0fb0",
+   "status": "rendered-s1-lulus"
+  }
+ ],
+ "qc_gates": {
+  "kepala_vo_bocor": "BERSIH (ASR)",
+  "beat_alignment": "onset kata nyata, visual memimpin ~0,25 dtk",
+  "S1": "LULUS vonis Adryan 2026-12-11 17:30 WIB; Sulafat tetap draf belum terkunci; S2-S5 belum",
+  "G15_master": "1920x1080 30fps h264+aac",
+  "loudness_lufs": -15.83,
+  "true_peak_dbtp": -1.1,
+  "durasi": "31,71 dtk, melebihi kelas S1 15-30 dtk"
+ },
+ "retention": {
+  "prune_intermediate_after_published_days": 14,
+  "prune_scope": [
+   "03_chunks",
+   "01_audio/takes",
+   "04_qc frames"
+  ],
+  "never_auto_delete": [
+   "00_plan",
+   "02_assets",
+   "05_publish",
+   "manifest.json",
+   "arsip Drive"
+  ],
+  "published_at": null
+ },
+ "cold_archive": {
+  "provider": "google-drive",
+  "folder_name": "Vexy-Artifacts-Arsip",
+  "folder_url": "https://drive.google.com/drive/folders/1eIJbwkXpF9ZBmXdhEi-NUo8tC3HEEu7K",
+  "note": "Aset & master episode terbit diarsipkan ke sini dari daftar eksplisit; tidak ada unggah biner besar otomatis."
+ }
+}

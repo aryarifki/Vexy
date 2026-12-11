@@ -1,0 +1,72 @@
+{
+ "episode_id": "ep01_etle-delapan-hari",
+ "niche": "forensik-hukum",
+ "title": "ETLE: Delapan Hari untuk Mengonfirmasi",
+ "created_at": "2026-12-11T10:41:06.911375+00:00",
+ "status": "s1-lulus-vonis-adryan-2026-12-11-1754-wib",
+ "master_spec": {
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "video_codec": "h264",
+  "profile": "high",
+  "audio_sr": 48000,
+  "timescale_note": "15360 dicatat sebagai profil; BUKAN gerbang. gabung.py hanya memeriksa codec/lebar/tinggi/fps identik antar-chunk."
+ },
+ "timeline": {
+  "path": "00_plan/TIMELINE.json",
+  "sha256": "04129521c11ba7fe0fcceff1b85e901aa78cc6e8e6fb7b98d3105e9095c998e3"
+ },
+ "audio": {
+  "vo_wav": "01_audio/VO.wav",
+  "mix_wav": "01_audio/mix.wav",
+  "mix_sha256": "c4ad34e7912c55b04ac17bd81e25d2935ff553092a8e616858298c32202d0ac9",
+  "duration_sec": 28.4,
+  "voice": "Kore draf belum terkunci",
+  "generate": "satu generate tanpa audit kualitas"
+ },
+ "chunks": [
+  {
+   "id": "contoh-s1",
+   "engine": "hyperframes",
+   "style": "30-evidence-board+28-timeline-rail",
+   "start_sec": 0,
+   "end_sec": 28.4,
+   "expected_frames": 852,
+   "path": "03_chunks/contoh-s1-v3.mp4",
+   "output_sha256": "8e944f3339c3746e9c19a64634d9be08a62ea29e921f2d9a58cbf18548465848",
+   "status": "s1-lulus-vonis"
+  }
+ ],
+ "qc_gates": {
+  "kepala_vo_bocor": "BERSIH (ASR transkrip pertama langsung 'Surat konfirmasi ETLE')",
+  "beat_alignment": "onset kata nyata, visual memimpin ~0,25 dtk",
+  "S1": "LULUS vonis Adryan 2026-12-11 17:54 WIB; Kore tetap draf belum terkunci",
+  "G15_master": "1920x1080 30fps h264+aac 852 frame",
+  "loudness_lufs": -14.16,
+  "true_peak_dbtp": -3.57,
+  "durasi": "28,40 dtk dalam kelas S1 15-30 dtk"
+ },
+ "retention": {
+  "prune_intermediate_after_published_days": 14,
+  "prune_scope": [
+   "03_chunks",
+   "01_audio/takes",
+   "04_qc frames"
+  ],
+  "never_auto_delete": [
+   "00_plan",
+   "02_assets",
+   "05_publish",
+   "manifest.json",
+   "arsip Drive"
+  ],
+  "published_at": null
+ },
+ "cold_archive": {
+  "provider": "google-drive",
+  "folder_name": "Vexy-Artifacts-Arsip",
+  "folder_url": "https://drive.google.com/drive/folders/1eIJbwkXpF9ZBmXdhEi-NUo8tC3HEEu7K",
+  "note": "Aset & master episode terbit diarsipkan ke sini dari daftar eksplisit; tidak ada unggah biner besar otomatis."
+ }
+}
