@@ -1,0 +1,189 @@
+{
+  "01-anatomi-pasar": [
+    {
+      "istilah": "BEI",
+      "varian_tts": "be-i",
+      "catatan": "Bursa Efek Indonesia; eja huruf"
+    },
+    {
+      "istilah": "IHSG",
+      "varian_tts": "i-ha-es-ge",
+      "catatan": "eja huruf"
+    },
+    {
+      "istilah": "POJK",
+      "varian_tts": "pe-o-je-ka",
+      "catatan": "Peraturan OJK; eja huruf"
+    },
+    {
+      "istilah": "OJK",
+      "varian_tts": "o-je-ka",
+      "catatan": "eja huruf"
+    },
+    {
+      "istilah": "RUPS",
+      "varian_tts": "er-u-pe-es",
+      "catatan": "eja huruf"
+    },
+    {
+      "istilah": "HMETD",
+      "varian_tts": "ha-em-e-te-de",
+      "catatan": "eja huruf"
+    },
+    {
+      "istilah": "BBCA",
+      "varian_tts": "be-be-ce-a",
+      "catatan": "ticker dieja huruf"
+    },
+    {
+      "istilah": "Broker Tape",
+      "varian_tts": "broker tep",
+      "catatan": "varian TTS terkunci Wealthnest"
+    },
+    {
+      "istilah": "backtest",
+      "varian_tts": "bektes",
+      "catatan": "istilah Inggris, lafal Indonesia"
+    },
+    {
+      "istilah": "survivorship bias",
+      "varian_tts": "servaivorship baias",
+      "catatan": "dinyatakan lalu diterjemahkan konkret"
+    }
+  ],
+  "02-sejarah-non-ekonomi": [
+    {
+      "istilah": "Majapahit",
+      "varian_tts": "maja-pahit",
+      "catatan": "nama kerajaan"
+    },
+    {
+      "istilah": "Sriwijaya",
+      "varian_tts": "sri-wijaya",
+      "catatan": "nama kerajaan"
+    },
+    {
+      "istilah": "Diponegoro",
+      "varian_tts": "dipo-negoro",
+      "catatan": "nama tokoh"
+    },
+    {
+      "istilah": "VOC",
+      "varian_tts": "ve-o-ce",
+      "catatan": "eja huruf"
+    },
+    {
+      "istilah": "jiaozi",
+      "varian_tts": "jiao-ce",
+      "catatan": "istilah Tionghoa, hanya bila topik menyentuhnya"
+    },
+    {
+      "istilah": "artefak",
+      "varian_tts": "artefak",
+      "catatan": "bukan artepak"
+    }
+  ],
+  "03-misteri-horor": [
+    {
+      "istilah": "folklor",
+      "varian_tts": "folklor",
+      "catatan": "bukan folk-lore Inggris"
+    },
+    {
+      "istilah": "siluet",
+      "varian_tts": "siluet",
+      "catatan": ""
+    },
+    {
+      "istilah": "jumpscare",
+      "varian_tts": "jamp-sker",
+      "catatan": "istilah; hindari di narasi, pakai kejut visual"
+    }
+  ],
+  "04-forensik-hukum-data-publik": [
+    {
+      "istilah": "inkracht",
+      "varian_tts": "in-krah",
+      "catatan": "putusan berkekuatan hukum tetap; jelaskan sesudah disebut"
+    },
+    {
+      "istilah": "KUHP",
+      "varian_tts": "ka-u-ha-pe",
+      "catatan": "eja huruf"
+    },
+    {
+      "istilah": "KUHPerdata",
+      "varian_tts": "ka-u-ha perdata",
+      "catatan": ""
+    },
+    {
+      "istilah": "APBD",
+      "varian_tts": "a-pe-be-de",
+      "catatan": "eja huruf"
+    },
+    {
+      "istilah": "BPS",
+      "varian_tts": "be-pe-es",
+      "catatan": "eja huruf"
+    },
+    {
+      "istilah": "yurisprudensi",
+      "varian_tts": "yuris-prudensi",
+      "catatan": ""
+    }
+  ],
+  "05-ai-praktis": [
+    {
+      "istilah": "API",
+      "varian_tts": "a-pe-i",
+      "catatan": "eja huruf"
+    },
+    {
+      "istilah": "scraping",
+      "varian_tts": "skreping",
+      "catatan": "istilah Inggris"
+    },
+    {
+      "istilah": "workflow",
+      "varian_tts": "work-flo",
+      "catatan": "atau alur kerja"
+    },
+    {
+      "istilah": "prompt",
+      "varian_tts": "promp",
+      "catatan": ""
+    },
+    {
+      "istilah": "spreadsheet",
+      "varian_tts": "spred-sit",
+      "catatan": "atau lembar kerja"
+    }
+  ],
+  "06-psikologi-filsafat": [
+    {
+      "istilah": "bias kognitif",
+      "varian_tts": "bias kognitif",
+      "catatan": ""
+    },
+    {
+      "istilah": "heuristik",
+      "varian_tts": "heu-ristik",
+      "catatan": ""
+    },
+    {
+      "istilah": "Stoikisme",
+      "varian_tts": "sto-ikisme",
+      "catatan": ""
+    },
+    {
+      "istilah": "eksistensialisme",
+      "varian_tts": "eksistensial-isme",
+      "catatan": ""
+    },
+    {
+      "istilah": "meta-analisis",
+      "varian_tts": "meta analisis",
+      "catatan": ""
+    }
+  ]
+}

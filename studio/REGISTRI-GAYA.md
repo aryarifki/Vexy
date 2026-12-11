@@ -1,4 +1,6 @@
-# Registri Gaya Vexy — 62 Gaya dari Pustaka Vexy-Skills
+# Registri Gaya Vexy — 62 Gaya dari Pustaka Vexy-Skills + Gaya Milik Sendiri
+
+Gaya 63 Meja Cahaya Arsip adalah gaya milik sendiri pertama (tahap 2 rencana adopsi lemo-opuscar, lolos vonis Adryan 2026-12-11 02:57 WIB), dibangun di HyperFrames dengan kata dan kode sendiri.
 
 Sumber: clone `aryarifki/Vexy-Skills` (ekstrak nafay3d.com, atribusi Nafay 3D wajib dipertahankan) di `~/workspace/vexy/audit-vexy-skills/`.
 
@@ -77,6 +79,7 @@ python3 render.py <NN> --start 0 --end 20.8 --keluar chunk.mp4   # irisan
 | 60 | `rubber-hose-reel` | Rubber Hose Reel | Film Pendek / Naratif | Karakter 2D | 720×1280 | BERJALAN (HF) | `bangun.py 60` + `audio.py 60` + `render.py 60` — aspek bawaan 720×1280; 16:9 lewat varian `--panggung` | [MP4](../previews/gaya-60.mp4) · [Poster](../previews/gaya-60.jpg) |
 | 61 | `woodcut-tale` | Woodcut Tale | Dongeng / Cerita | Karakter 2D | 720×1280 | BERJALAN (HF) | `bangun.py 61` + `audio.py 61` + `render.py 61` — aspek bawaan 720×1280; 16:9 lewat varian `--panggung` | [MP4](../previews/gaya-61.mp4) · [Poster](../previews/gaya-61.jpg) |
 | 62 | `neon-line` | Neon Line | Film Pendek / Naratif | Karakter 2D | 720×1280 | BERJALAN (HF) | `bangun.py 62` + `audio.py 62` + `render.py 62` — aspek bawaan 720×1280; 16:9 lewat varian `--panggung` | [MP4](../previews/gaya-62.mp4) · [Poster](../previews/gaya-62.jpg) |
+| 63 | `meja-cahaya-arsip` | Meja Cahaya Arsip | Dokumenter / Penjelas | Canvas 2D arsip tembus cahaya | 1920×1080 | BERJALAN (HF) — gaya milik sendiri, lolos vonis Adryan 2026-12-11 02:57 WIB | komposisi `tahap2-meja-cahaya/` (`bangun.py` + `adegan.js` + `timeline.json`) — panel cahaya dari bawah, dokumen rekonstruksi berlabel dibaca tembus cahaya, kaca pembesar kuningan, kamera bergerak satu ruang | [MP4](../previews/gaya-63.mp4) · [Poster](../previews/gaya-63.jpg) |
 
 Catatan:
 

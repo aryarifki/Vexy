@@ -1,0 +1,85 @@
+# Jam mekanik terbuka — contoh gabungan sculta + three r187 + GSAP.
+# sculta: gear asli, boolean cut, bevel, loft tiang dan atap, intersect kubah.
+# Bagian bergerak dibuat terpisah dan bernama: roda_*, pendulum, jarum_*, pemberat.
+
+def segi8c(cx, r) = [(cx + r * cos(2 * pi * i / 8), r * sin(2 * pi * i / 8)) for i in range(8)]
+def persegi(hx, hy) = [(-hx, -hy), (hx, -hy), (hx, hy), (-hx, hy)]
+
+alas = box(5.4, 2.3, 0.34, z0=0)
+  | bevel(vertical, 0.3, segs=3)
+  | cut(cyl(0.13, 1.0, segs=20), at=[(-2.35,-0.8,0.17), (2.35,-0.8,0.17), (-2.35,0.8,0.17), (2.35,0.8,0.17)])
+  | mat("kayu_gelap", color=(0.30, 0.18, 0.10), metallic=0.05, roughness=0.72)
+
+alas_atas = box(4.7, 1.8, 0.26, z0=0.34)
+  | bevel(vertical, 0.22, segs=3)
+  | mat("kayu_terang", color=(0.45, 0.28, 0.15), metallic=0.05, roughness=0.65)
+
+pelat_belakang = box(3.55, 0.18, 3.65, z0=0.60)
+  | bevel(vertical, 0.34, segs=3)
+  | move(0, 0.62, 0)
+  | cut(cyl(1.28, 1.0, segs=48, axis=y), at=(0, 0.62, 2.55))
+  | cut(cyl(0.16, 1.0, segs=20, axis=y), at=[(-1.45,0.62,1.05), (1.45,0.62,1.05), (-1.45,0.62,3.85), (1.45,0.62,3.85)])
+  | mat("besi_biru", color=(0.16, 0.22, 0.32), metallic=0.82, roughness=0.38)
+
+tiang_kiri = loft([(0.60, segi8c(-1.98, 0.34)), (1.8, segi8c(-1.98, 0.26)), (3.2, segi8c(-1.98, 0.24)), (4.25, segi8c(-1.98, 0.32))], segs=24)
+  | mat("kuningan_tiang", color=(0.74, 0.56, 0.24), metallic=0.88, roughness=0.30)
+
+tiang_kanan = loft([(0.60, segi8c(1.98, 0.34)), (1.8, segi8c(1.98, 0.26)), (3.2, segi8c(1.98, 0.24)), (4.25, segi8c(1.98, 0.32))], segs=24)
+  | mat("kuningan_tiang2", color=(0.74, 0.56, 0.24), metallic=0.88, roughness=0.30)
+
+balok_atas = box(4.65, 0.78, 0.85, z0=4.15)
+  | bevel(vertical, 0.18, segs=2)
+  | cut(cyl(0.14, 1.4, segs=20, axis=y), at=[(-1.98,0,4.58), (1.98,0,4.58)])
+  | mat("kayu_balok", color=(0.38, 0.22, 0.12), metallic=0.05, roughness=0.68)
+
+atap = loft([(5.00, persegi(2.45, 0.62)), (5.70, persegi(0.30, 0.16))], segs=4)
+  | mat("tembaga_atap", color=(0.62, 0.30, 0.20), metallic=0.78, roughness=0.34)
+
+puncak = sphere(0.24, segs=24, rings=12)
+  | intersect(cyl(0.24, 0.34, segs=24))
+  | move(0, 0, 5.87)
+  | mat("kuningan_puncak", color=(0.86, 0.68, 0.30), metallic=0.9, roughness=0.22)
+
+roda_besar = gear(18, m=0.09, h=0.20, bore=0.13)
+  | rot(90, 0, 0) | move(-0.85, -0.05, 2.85)
+  | mat("kuningan_roda", color=(0.84, 0.64, 0.26), metallic=0.9, roughness=0.24)
+
+roda_kecil = gear(12, m=0.09, h=0.18, bore=0.10)
+  | rot(90, 0, 0) | move(0.55, -0.14, 3.35)
+  | mat("tembaga_roda", color=(0.76, 0.40, 0.24), metallic=0.88, roughness=0.27)
+
+roda_bawah = gear(14, m=0.085, h=0.18, bore=0.11)
+  | rot(90, 0, 0) | move(0.65, -0.02, 2.02)
+  | mat("baja_roda", color=(0.55, 0.62, 0.72), metallic=0.92, roughness=0.22)
+
+roda_kiri_bawah = gear(10, m=0.08, h=0.16, bore=0.09)
+  | rot(90, 0, 0) | move(-1.15, -0.16, 1.55)
+  | mat("perunggu_roda", color=(0.62, 0.44, 0.24), metallic=0.88, roughness=0.30)
+
+poros_besar = cyl(0.11, 0.85, segs=20, axis=y) | move(-0.85, 0.10, 2.85)
+  | mat("baja_poros", color=(0.70, 0.74, 0.80), metallic=0.95, roughness=0.18)
+
+poros_kecil = cyl(0.085, 0.80, segs=20, axis=y) | move(0.55, 0.02, 3.35)
+  | mat("baja_poros2", color=(0.70, 0.74, 0.80), metallic=0.95, roughness=0.18)
+
+cincin_jam = torus(0.40, 0.06, segs=48, rings=14)
+  | rot(90, 0, 0) | move(0, -0.46, 4.58)
+  | mat("kuningan_cincin", color=(0.88, 0.70, 0.32), metallic=0.9, roughness=0.20)
+
+muka_jam = cyl(0.385, 0.07, segs=48, axis=y) | move(0, -0.40, 4.58)
+  | mat("krem_jam", color=(0.93, 0.88, 0.76), metallic=0.0, roughness=0.55)
+
+jarum_panjang = box(0.05, 0.05, 0.34, z0=0) | move(0, -0.50, 4.58)
+  | mat("hitam_jarum", color=(0.08, 0.08, 0.10), metallic=0.4, roughness=0.4)
+
+jarum_pendek = box(0.07, 0.05, 0.22, z0=0) | move(0, -0.50, 4.58)
+  | mat("hitam_jarum2", color=(0.08, 0.08, 0.10), metallic=0.4, roughness=0.4)
+
+pendulum = box(0.07, 0.07, 1.65, z0=0.95) | move(0, -0.42, 0)
+  | add(cyl(0.36, 0.13, segs=36, axis=y), at=(0, -0.42, 0.95))
+  | mat("kuningan_pendulum", color=(0.86, 0.66, 0.28), metallic=0.9, roughness=0.22)
+
+pemberat = loft([(0.85, segi8c(1.52, 0.20)), (1.55, segi8c(1.52, 0.27)), (1.95, segi8c(1.52, 0.13))], segs=24)
+  | move(0, -0.34, 0)
+  | add(cyl(0.035, 1.5, segs=12), at=(1.52, -0.34, 2.65))
+  | mat("besi_pemberat", color=(0.25, 0.28, 0.34), metallic=0.85, roughness=0.35)

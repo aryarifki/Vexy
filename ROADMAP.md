@@ -173,18 +173,24 @@ Catatan yang tetap berlaku:
   sesuai kebutuhan produksi (jalur portingnya sudah terbukti pada
   gaya 28 dan, untuk kanvas asli 1080p, pada bukti Jalan B).
 
-## Fase 3 — Pilot dokumenter · BELUM DIMULAI
+## Fase 3 — Pilot dokumenter · SELESAI
 
 - Keluarga: Dokumenter/Penjelas. Gaya: **05 Data Story** (16:9 bawaan, 2D
-  murah, nol porting). Topik contoh yang diterima pemilik: "Sejarah Uang
-  Kertas: dari Jiaozi Dinasti Song sampai Rupiah".
-- Gerbang sebelum produksi: pemilik ingin **melihat contoh model videonya
-  dulu**. Pembuatan contoh gaya 05 itu **dihentikan di tengah** atas perintah
-  pemilik (10 Des 2026) dan hanya dilanjutkan atas perintahnya.
-- Pilot menguji pipanya, bukan gayanya: satu video 5–8 menit sampai terbit,
-  dengan QC yang diskalakan dan biaya serta jam produksi terukur.
+  murah, nol porting). Topik: "Sejarah Uang Kertas: dari Jiaozi Dinasti
+  Song sampai Rupiah".
+- Contoh gaya 05 (78,20 dtk, meja arsip berkesinambungan) divonis
+  **dokumenter** oleh Adryan 2026-12-11 01:02 WIB; VO pembuka dan
+  segmen 4–15 disetujui telinganya tanpa audit.
+- Pilot penuh selesai: 5 bab, 15 segmen, **437,13 dtk (7 menit 17 detik),
+  13.114 frame**, 1920×1080 30 fps, QC offset korelasi 0,00–0,02 ms
+  di 10 titik tanpa drift, loudness −18,19 LUFS, tanpa frame terbaca
+  sebagai slide. Berkas `pilot-sejarah-uang-kertas-vexy.mp4`, laporan
+  `fase3-pilot/LAPORAN-RENDER-PILOT.md`.
+- **Vonis Adryan 2026-12-11 04:00 WIB: "ya"** atas pertanyaan format
+  pilot layak jadi kanal. Fase 3 SELESAI; pilot belum diterbitkan dan
+  kanal belum dibuat, keduanya keputusan terpisah pemilik.
 
-## Fase 4 — Serialisasi · BELUM
+## Fase 4 — Serialisasi · BERJALAN (stabilisasi enam niche)
 
 - Keluarga format tetap: dongeng/cerita, dokumenter, cerita sejarah, dengan
   irama rilis rutin di kanal Vexy.
@@ -192,13 +198,61 @@ Catatan yang tetap berlaku:
   31 Storybook, 58 Shadow Puppets (resonansi Indonesia terkuat), 08 Clay
   Diorama (menunggu jalur 3D realistis).
 - Perencanaan kanal memakai skill youtube-channel-strategist.
+- **Rencana multi-kanal Adryan (2026-12-11 04:30 WIB):** ia akan
+  membangun beberapa kanal YouTube lintas niche, kanal clipper, dan
+  YouTube Kids dengan gaya animasi bermacam-macam. Itulah alasan ia
+  memberi banyak referensi gaya video: pustaka gaya Vexy (kini 63 gaya),
+  kandidat template, real-sfx, earshot, dan lemo-opuscar adalah
+  persediaan bahasa visual dan suara untuk keluarga kanal itu, bukan
+  hanya satu kanal dokumenter. Serialisasi Fase 4 karena itu dibaca
+  sebagai serialisasi lintas kanal: tiap kanal memilih keluarga format
+  dan gaya pahlawannya sendiri dari pustaka yang sama, dengan pipa,
+  QC, VO, SFX, dan skor yang sama. Kanal mana yang dibuat lebih dulu,
+  nama, dan handle adalah keputusan Adryan; belum ada kanal yang
+  dibuat atas rencana ini.
+- **Portofolio resmi kanal, keputusan Adryan 2026-12-11 05:27 WIB:**
+  dari daftar lima niche sebelumnya ia hanya menyetujui nomor 1.
+  Enam niche portofolionya: (1) Anatomi Pasar, forensik pasar modal,
+  hukum, dan psikologi berbasis data; (2) dokumenter sejarah bukan
+  sejarah ekonomi (sudah ada dua niche ekonomi), sejarah yang
+  lainnya; (3) dongeng animasi misteri dan horor, menggantikan
+  dongeng dan animasi anak; (4) Forensik Hukum dan Data Publik
+  Sehari-hari (nama final terkunci 2026-12-11 05:48 WIB; politik
+  masuk hanya lewat data kebijakan dan putusan resmi); (5) AI
+  praktis untuk bisnis dan produktivitas;
+  (6) Psikologi & Filsafat Praktis. Wealthnest dan clipper tidak
+  masuk daftar baru ini. Urutan peluncuran belum diputuskan dan
+  menunggu keputusan Adryan. Rincian di
+  `~/workspace/vexy/STRATEGI-KANAL-BARU.md`, seksi Portofolio Resmi
+  Kanal.
+- **Stabilisasi sistem produksi dulu (keputusan Adryan 2026-12-11
+  05:32 WIB):** seluruh sistem produksi enam niche distabilkan
+  sebelum peluncuran kanal mana pun. Blueprintnya
+  `~/workspace/vexy/SISTEM-PRODUKSI-ENAM-NICHE.md` — definisi stabil
+  S1–S5 per niche (contoh gaya lolos vonis, video uji utuh, QC
+  G1–G19, beban terukur, vonis pemilik), sistem per niche, dan
+  urutan pengerjaan stabilisasi. Fase 4 serialisasi menunggu
+  stabilitas itu terbukti.
+- **Tahap templat bersama selesai 2026-12-11** (perintah Adryan
+  11:07 WIB): artefak di `fase4-templat-bersama/` — kamus pelafalan
+  enam niche, suara berbeda per niche (koreksi 11:08 WIB: tidak
+  harus Orus; Charon, Gacrux, Enceladus, Kore, Achird, Sulafat,
+  draf menunggu vonis telinga contohnya; faceless dan satu
+  generate tanpa audit tetap, Wealthnest tetap Orus), templat
+  vertikal Shorts HyperFrames teruji render 1080×1920 6 detik dan
+  gerbang G20 lulus terukur nol piksel esensial di rail/zona
+  bawah, templat paket terbit ber-disclosure, pemeriksa mekanis
+  G20, berkas fakta dan timeline enam niche, daftar periksa
+  S1–S6. Fase 4 belum selesai: S1–S5 belum lengkap di niche mana
+  pun, tahap berikutnya contoh gaya sejarah non-ekonomi.
 
 ## Fase 5 — Skala · BELUM
 
 - Pustaka gaya ditambah lewat metode kloning dari tangkapan layar
-  (prosedur di knowledge Vexy-Skills).
+  (prosedur di knowledge Vexy-Skills), melayani kebutuhan gaya
+  bermacam-macam enam niche portofolio resmi di atas.
 - Keputusan 3D: blender-story-shorts diaktifkan hanya bila film 3D naratif
   memang dikehendaki, dengan konsekuensi pemasangan Blender dan jalur
   render yang realistis (CPU bersama VM ini tidak cukup).
-- Operasi dua kanal (Wealthnest pendek + Vexy panjang) berjalan rutin dengan
-  papan swarm sebagai lapisan koordinasi bersama.
+- Operasi multi-kanal enam niche portofolio resmi berjalan rutin
+  dengan papan swarm sebagai lapisan koordinasi bersama.

@@ -1,0 +1,64 @@
+{
+  "_keterangan": "Timeline Dokumenter Sejarah Non-Ekonomi, gerbang G19/G17/G20. Satu sumber kebenaran waktu gambar, skor, SFX, subtitle, Short corong.",
+  "niche": "Dokumenter Sejarah Non-Ekonomi",
+  "produksi": "<judul>",
+  "fps": 30,
+  "durasi_detik": 0.0,
+  "kelas_durasi": "8–14 menit",
+  "gaya_tulang_punggung": "05 Data Story, 63 Meja Cahaya Arsip, 27 Parchment Map, 28 Timeline Rail",
+  "bab": [
+    {
+      "id": "bab1",
+      "judul": "<judul bab>",
+      "mulai": 0.0,
+      "selesai": 0.0
+    }
+  ],
+  "segmen": [
+    {
+      "id": "seg1",
+      "bab": "bab1",
+      "berkas_vo": "<vo segmen>",
+      "mulai": 0.0,
+      "selesai": 0.0
+    }
+  ],
+  "teks_layar": [
+    {
+      "isi": "<teks persis>",
+      "jenis": "label",
+      "ukuran_huruf": 48,
+      "kotak": {
+        "x": 90,
+        "y": 90,
+        "lebar": 900,
+        "tinggi": 80
+      },
+      "mulai": 0.0,
+      "selesai": 1.5,
+      "pengecualian_keterbacaan": null
+    }
+  ],
+  "hit_point": [
+    {
+      "waktu": 0.0,
+      "peristiwa": "<peristiwa>",
+      "lapis": [
+        "gambar",
+        "sfx"
+      ],
+      "selisih_cue_ms": null
+    }
+  ],
+  "shorts_corong": [
+    {
+      "id": "short1",
+      "berkas": "<short 9:16>",
+      "hook_detik": 0.0,
+      "related_video": "<video panjang>",
+      "g20": "belum diperiksa"
+    }
+  ],
+  "suara_tts": "Gacrux",
+  "persona_gaya_baca": "tenang-dokumenter"
+}
