@@ -22,16 +22,37 @@ dipertahankan). Seluruh 62 gaya sudah terporting ke pipa HyperFrames dan
 lolos uji asap tanpa pengecualian; klik poster mana pun di halaman ini untuk
 menonton pratinjau MP4-nya.
 
+Sejak Desember 2026 Vexy berjalan sebagai studio enam kanal niche di
+YouTube, dan video pertama tiap kanal sudah tayang publik. Daftar kanalnya
+ada di [Enam kanal Vexy](#enam-kanal-vexy) di bawah; halaman project-nya di
+[avenia.my.id/vexy](https://avenia.my.id/vexy/).
+
 ## Table of Contents
 
+- [Enam kanal Vexy](#enam-kanal-vexy)
 - [Etalase animasi](#etalase-animasi)
 - [Lihat hasilnya: 62 gaya](#lihat-hasilnya-62-gaya)
 - [Yang bisa dilakukan pipa ini](#yang-bisa-dilakukan-pipa-ini)
 - [Arsitektur mutakhir](#arsitektur-mutakhir)
-- [Status proyek per 10 Desember 2026](#status-proyek-per-10-desember-2026)
+- [Status proyek per 17 Desember 2026](#status-proyek-per-17-desember-2026)
 - [Bukti pengujian](#bukti-pengujian)
 - [Peta isi repo](#peta-isi-repo)
 - [Catatan reproduksi, atribusi, dan lisensi](#catatan-reproduksi-atribusi-dan-lisensi)
+
+## Enam kanal Vexy
+
+Enam kanal niche Vexy sudah lahir di YouTube dan video pertamanya sudah
+tayang publik. Tiap kanal punya halaman detail sendiri di situs project,
+berisi niche, pagar editorial, dan video pertamanya.
+
+| Kanal | Niche | YouTube | Halaman project |
+| --- | --- | --- | --- |
+| Berkas Warga | Forensik Hukum & Data Publik | [@BerkasWargaID](https://www.youtube.com/@BerkasWargaID) | [avenia.my.id/vexy/berkas-warga](https://avenia.my.id/vexy/berkas-warga/) |
+| Mesin Bantu | AI Praktis, diperluas ke tips Android dan AI | [@MesinBantu](https://www.youtube.com/@MesinBantu) | [avenia.my.id/vexy/mesin-bantu](https://avenia.my.id/vexy/mesin-bantu/) |
+| Meja Pikiran | Psikologi & Filsafat Praktis | [@MejaPikiran](https://www.youtube.com/@MejaPikiran) | [avenia.my.id/vexy/meja-pikiran](https://avenia.my.id/vexy/meja-pikiran/) |
+| Anatomi Pasar | Pasar modal | [@AnatomiPasar](https://www.youtube.com/@AnatomiPasar) | [avenia.my.id/vexy/anatomi-pasar](https://avenia.my.id/vexy/anatomi-pasar/) |
+| Arsip Waktu | Sejarah | [@ArsipWaktuChannel](https://www.youtube.com/@ArsipWaktuChannel) | [avenia.my.id/vexy/arsip-waktu](https://avenia.my.id/vexy/arsip-waktu/) |
+| Pintu Sunyi | Horor | [@PintuSunyiID](https://www.youtube.com/@PintuSunyiID) | [avenia.my.id/vexy/pintu-sunyi](https://avenia.my.id/vexy/pintu-sunyi/) |
 
 ## Etalase animasi
 
@@ -40,8 +61,9 @@ menonton pratinjau MP4-nya.
 [![Poster gaya 05 Data Story](previews/gaya-05.jpg)](previews/gaya-05.mp4)
 
 **Dokumenter / Penjelas · Data/grafik 2D · 1280×720.** Gaya dokumenter/penjelas yang dipilih untuk pilot pertama
-Vexy, "Sejarah Uang Kertas: dari Jiaozi Dinasti Song sampai Rupiah". Contoh
-pilotnya masih menunggu penilaian pemilik sebelum produksi penuh dimulai.
+Vexy, "Sejarah Uang Kertas: dari Jiaozi Dinasti Song sampai Rupiah".
+Produksi Vexy kini berjalan di enam kanal niche di atas; etalase gaya di
+repo ini tetap menjadi rujukan visual produksinya.
 
 | Gaya unggulan | Gaya unggulan |
 | --- | --- |
@@ -170,7 +192,7 @@ python3 render.py 05 --start 0 --end 20.8 --keluar chunk-05-a.mp4
   kru pelaksana terverifikasi. Setiap keluaran kru adalah draf yang wajib
   melewati gerbang QC yang sama; keputusan terbit tetap milik pemilik.
 
-## Status proyek per 10 Desember 2026
+## Status proyek per 17 Desember 2026
 
 - **Fase 0 dan Fase 1 selesai.** Fondasi proyek berdiri; audit Vexy-Skills
   memetakan 62 gaya dan menilai skill agennya, dan analisis sumber fusi
@@ -181,11 +203,13 @@ python3 render.py 05 --start 0 --end 20.8 --keluar chunk-05-a.mp4
   tiga segmen tertahan kuota Gemini TTS, dan render sementara dengan take
   pengganti sedang berjalan untuk membuktikan rantai render. Fase ini baru
   ditutup sesudah VO 12/12, render final, dan QC utuh selesai.
-- **Pilot menunggu penilaian pemilik.** Contoh gaya 05 Data Story untuk
-  topik sejarah uang kertas belum diputuskan; pilot penuh bergerak sesudah
-  pemilik melihat dan menilai contohnya.
-- **Kanal YouTube Vexy belum dibuat.** Nama tampilan dan handle adalah
-  langkah manual pemilik.
+- **Enam kanal sudah tayang.** Berkas Warga, Mesin Bantu, Meja Pikiran,
+  Anatomi Pasar, Arsip Waktu, dan Pintu Sunyi sudah lahir di YouTube dan
+  video pertama tiap kanal sudah tayang publik; handle dan halaman
+  project-nya ada di [Enam kanal Vexy](#enam-kanal-vexy).
+- **Catatan fase di atas adalah status teknis per 10 Desember 2026.**
+  Produksi kanal berjalan di atas pipa yang sama; keputusan terbit tiap
+  episode tetap milik pemilik.
 
 ## Bukti pengujian
 
