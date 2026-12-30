@@ -23,9 +23,12 @@ lolos uji asap tanpa pengecualian; klik poster mana pun di halaman ini untuk
 menonton pratinjau MP4-nya.
 
 Sejak Desember 2026 Vexy berjalan sebagai studio enam kanal niche di
-YouTube, dan video pertama tiap kanal sudah tayang publik. Daftar kanalnya
-ada di [Enam kanal Vexy](#enam-kanal-vexy) di bawah; halaman project-nya di
-[avenia.my.id/vexy](https://avenia.my.id/vexy/).
+YouTube, keenamnya hidup dan berproduksi. Daftar kanalnya ada di
+[Enam kanal Vexy](#enam-kanal-vexy) di bawah; halaman project-nya di
+[avenia.my.id/vexy](https://avenia.my.id/vexy/). Fokus produksi saat ini
+Meja Pikiran dan Berkas Warga di depan, empat kanal lain tetap jalan
+bergilir. Jaritangan dan Format 3 bukan bagian Vexy dan punya aturan
+sendiri.
 
 ## Table of Contents
 
@@ -34,25 +37,73 @@ ada di [Enam kanal Vexy](#enam-kanal-vexy) di bawah; halaman project-nya di
 - [Lihat hasilnya: 62 gaya](#lihat-hasilnya-62-gaya)
 - [Yang bisa dilakukan pipa ini](#yang-bisa-dilakukan-pipa-ini)
 - [Arsitektur mutakhir](#arsitektur-mutakhir)
-- [Status proyek per 17 Desember 2026](#status-proyek-per-17-desember-2026)
+- [Workflow + skills dan aturan produksi](#workflow--skills-dan-aturan-produksi)
+- [Status proyek per 30 Desember 2026](#status-proyek-per-30-desember-2026)
 - [Bukti pengujian](#bukti-pengujian)
 - [Peta isi repo](#peta-isi-repo)
 - [Catatan reproduksi, atribusi, dan lisensi](#catatan-reproduksi-atribusi-dan-lisensi)
 
 ## Enam kanal Vexy
 
-Enam kanal niche Vexy sudah lahir di YouTube dan video pertamanya sudah
-tayang publik. Tiap kanal punya halaman detail sendiri di situs project,
-berisi niche, pagar editorial, dan video pertamanya.
+Enam kanal niche Vexy terkunci dan semuanya hidup di YouTube. Tiap kanal
+punya halaman detail sendiri di situs project, berisi niche, pagar
+editorial, dan video pertamanya. Berkas Warga membahas masalah hukum dan
+alur hukumnya, penyelidikan, penyidikan, penuntutan, persidangan, sampai
+keputusan hakim, bukan berkas atau dokumennya.
 
 | Kanal | Niche | YouTube | Halaman project |
 | --- | --- | --- | --- |
-| Berkas Warga | Forensik Hukum & Data Publik | [@BerkasWargaID](https://www.youtube.com/@BerkasWargaID) | [avenia.my.id/vexy/berkas-warga](https://avenia.my.id/vexy/berkas-warga/) |
-| Mesin Bantu | AI Praktis, diperluas ke tips Android dan AI | [@MesinBantu](https://www.youtube.com/@MesinBantu) | [avenia.my.id/vexy/mesin-bantu](https://avenia.my.id/vexy/mesin-bantu/) |
+| Berkas Warga | Masalah dan alur hukum: penyelidikan sampai keputusan hakim | [@BerkasWargaID](https://www.youtube.com/@BerkasWargaID) | [avenia.my.id/vexy/berkas-warga](https://avenia.my.id/vexy/berkas-warga/) |
+| Mesin Bantu | Tips, trik, dan update Android dan AI | [@MesinBantu](https://www.youtube.com/@MesinBantu) | [avenia.my.id/vexy/mesin-bantu](https://avenia.my.id/vexy/mesin-bantu/) |
 | Meja Pikiran | Psikologi & Filsafat Praktis | [@MejaPikiran](https://www.youtube.com/@MejaPikiran) | [avenia.my.id/vexy/meja-pikiran](https://avenia.my.id/vexy/meja-pikiran/) |
-| Anatomi Pasar | Pasar modal | [@AnatomiPasar](https://www.youtube.com/@AnatomiPasar) | [avenia.my.id/vexy/anatomi-pasar](https://avenia.my.id/vexy/anatomi-pasar/) |
-| Arsip Waktu | Sejarah | [@ArsipWaktuChannel](https://www.youtube.com/@ArsipWaktuChannel) | [avenia.my.id/vexy/arsip-waktu](https://avenia.my.id/vexy/arsip-waktu/) |
-| Pintu Sunyi | Horor | [@PintuSunyiID](https://www.youtube.com/@PintuSunyiID) | [avenia.my.id/vexy/pintu-sunyi](https://avenia.my.id/vexy/pintu-sunyi/) |
+| Anatomi Pasar | Forensik pasar modal berbasis data | [@AnatomiPasar](https://www.youtube.com/@AnatomiPasar) | [avenia.my.id/vexy/anatomi-pasar](https://avenia.my.id/vexy/anatomi-pasar/) |
+| Arsip Waktu | Dokumenter sejarah | [@ArsipWaktuChannel](https://www.youtube.com/@ArsipWaktuChannel) | [avenia.my.id/vexy/arsip-waktu](https://avenia.my.id/vexy/arsip-waktu/) |
+| Pintu Sunyi | Dongeng animasi misteri dan horor | [@PintuSunyiID](https://www.youtube.com/@PintuSunyiID) | [avenia.my.id/vexy/pintu-sunyi](https://avenia.my.id/vexy/pintu-sunyi/) |
+
+## Workflow + skills dan aturan produksi
+
+Vexy berjalan sebagai workflow plus skill agen, dua lapis beda tugas.
+Workflow-nya adalah sistem produksi enam niche: studio HyperFrames
+0.10.82, artifacts per episode bertahap 00 sampai 05 dengan satu manifest
+sebagai pusat kebenaran, dan render resmi di InstaBox dengan VM utama
+sebagai cadangan. Skill-nya, `vexy-produksi` (dibuat 30 Desember 2026),
+adalah lapisan instruksi untuk agen yang mengerjakan produksi: aturan
+bersama enam niche, gerbang vonis, dan urutan kerja, dengan pengecualian
+per niche ditulis sebagai nilai bernama yang tidak boleh ditimpa default
+bersama. Status episode tidak disalin ke skill; skill menunjuk catatan
+statusnya. Skill gaya imporan faceless-shorts dan blender-story bukan
+sistem produksi Vexy; blender-story dorman.
+
+Aturan produksi yang mengikat saat ini:
+
+- **Intro 8 detik** mulai episode kedua tiap kanal, sesudah hook; video
+  pertama yang sudah tayang tidak diubah. Watermark logo kecil dan nama
+  channel di kanan atas.
+- **VO sekali generate langsung kirim tanpa audit**, suara per niche:
+  Berkas Warga Kore, Mesin Bantu Achird, Meja Pikiran Sulafat, Anatomi
+  Pasar Rasalgethi, Pintu Sunyi Algieba; suara Arsip Waktu belum terkunci.
+  Modelnya gemini-3.8-flash-lite-tts, telinga pemilik satu-satunya penilai.
+- **Jeda VO universal** dari alignment kata sebenarnya: sesudah pembuka
+  +0,70 detik, batas kalimat atau bagian +0,45 detik, sebelum penutup
+  +0,65 detik, di atas jeda alami, tanpa time-stretch. Kata pertama harus
+  persis kalimat pertama naskah, tanpa sisa director's notes.
+- **Backsound tegang mengacak emosi** di semua niche Vexy (dikunci
+  21 Desember 2026), dinamis per bab, aset Flow Music dulu lalu generate
+  baru bila tidak cocok. Aset musik Vox sudah dihapus dan dilarang.
+- **Stok bebas lisensi hanya Arsip Waktu** (Sejarah), nol foto diam.
+  Niche lain animasi dinamis per beat dengan model niche-nya sendiri;
+  PPT dan slide statis dilarang.
+- **Hening dan masuk lembut** sesudah intro dan sesudah setiap transisi
+  bab; transisi adalah pratinjau bab berikutnya, tanpa label
+  "Selanjutnya". Teks layar hanya teks penonton, label produksi dilarang
+  di frame termasuk transisi.
+- **Pola ruanganpsikologi**: hook 2 detik, label konsep, daftar bernomor,
+  save-bait dan gantungan seri, CTA komen satu kata, janji seri; satu
+  ajakan simpan, tanpa manipulasi atau klaim tanpa jangkar.
+- **Sampel sebelum render penuh**: pilot lulus niche itu sendiri dibuka
+  dulu, sampel 30 detik lulus vonis mata pemilik, lalu QC yang bisa gagal,
+  freezedetect, sapu teks dan caption, anatomi, dan transisi hanya untuk
+  perpindahan tempat yang benar-benar berubah.
 
 ## Etalase animasi
 
@@ -163,10 +214,9 @@ cerita format panjang, dan registri menandainya apa adanya.
 - **Determinisme yang terukur.** Pada chunk acuan, HyperFrames menghasilkan
   624/624 frame identik antar-run dan sekitar 2× lebih cepat daripada
   harness lama; seluruh 62 gaya kemudian lolos uji asap di pipa yang sama.
-- **Narasi per segmen dengan gerbang mutu.** VO memakai suara Orus,
-  prosedur take paralel, verifikasi fidelitas ASR dua lapis, serta gerbang
-  laju suku kata per detik (SPS), drift antar-pertiga, lantai kalimat
-  penutup, dan cek sambungan antar-segmen.
+- **Narasi dengan gerbang mutu.** VO sekali generate per niche dengan
+  suara terkunci tiap kanal, jeda universal dari alignment kata, dan QC
+  kata pertama persis naskah; lihat aturan produksi di atas.
 
 ```bash
 cd studio/hf
@@ -177,7 +227,7 @@ python3 render.py 05 --start 0 --end 20.8 --keluar chunk-05-a.mp4
 
 ## Arsitektur mutakhir
 
-- **Mesin render resmi: HyperFrames 0.10.29** lewat pipa
+- **Mesin render resmi: HyperFrames 0.10.82** (per 30 Desember 2026) lewat pipa
   [`studio/hf/`](studio/hf/README.md), diputuskan pemilik pada
   10 Desember 2026 sesudah uji A/B dan pembuktian per keluarga gaya.
 - **Harness lama dipensiunkan sebagai mesin render.**
@@ -187,29 +237,28 @@ python3 render.py 05 --start 0 --end 20.8 --keluar chunk-05-a.mp4
 - **Master format panjang 1920×1080, 30 fps**, dengan bab 60–120 detik dan
   segmen narasi 15–45 detik. Spesifikasi, prosedur VO, arsitektur render,
   dan QC G1–G16 ada di [`docs/fase2/`](docs/fase2/ARSITEKTUR-RENDER.md).
+- **Pekerja render resmi InstaBox**, VM utama cadangan; mesin lain hanya
+  atas perintah eksplisit pemilik per produksi.
 - **Kru produksi:** GRIM (Muse) sebagai koordinator dan hakim mutu,
-  dengan pekerja agen untuk pekerjaan paralel dan agy (Antigravity) sebagai
-  kru pelaksana terverifikasi. Setiap keluaran kru adalah draf yang wajib
-  melewati gerbang QC yang sama; keputusan terbit tetap milik pemilik.
+  dengan pekerja agen untuk pekerjaan paralel. Setiap keluaran kru adalah
+  draf yang wajib melewati gerbang QC yang sama; keputusan terbit tetap
+  milik pemilik.
 
-## Status proyek per 17 Desember 2026
+## Status proyek per 30 Desember 2026
 
-- **Fase 0 dan Fase 1 selesai.** Fondasi proyek berdiri; audit Vexy-Skills
-  memetakan 62 gaya dan menilai skill agennya, dan analisis sumber fusi
-  selesai dengan putusan per sumber.
-- **Fase 2 belum selesai.** Arsitektur format panjang, prosedur VO, QC,
-  migrasi HyperFrames, dan uji asap 62/62 gaya sudah terbukti, tetapi video
-  uji utuh "Sejarah Jam Mekanik" belum tuntas: VO terkunci 9 dari 12 segmen,
-  tiga segmen tertahan kuota Gemini TTS, dan render sementara dengan take
-  pengganti sedang berjalan untuk membuktikan rantai render. Fase ini baru
-  ditutup sesudah VO 12/12, render final, dan QC utuh selesai.
-- **Enam kanal sudah tayang.** Berkas Warga, Mesin Bantu, Meja Pikiran,
-  Anatomi Pasar, Arsip Waktu, dan Pintu Sunyi sudah lahir di YouTube dan
-  video pertama tiap kanal sudah tayang publik; handle dan halaman
-  project-nya ada di [Enam kanal Vexy](#enam-kanal-vexy).
-- **Catatan fase di atas adalah status teknis per 10 Desember 2026.**
-  Produksi kanal berjalan di atas pipa yang sama; keputusan terbit tiap
-  episode tetap milik pemilik.
+- **Enam kanal hidup dan berproduksi.** Berkas Warga, Mesin Bantu, Meja
+  Pikiran, Anatomi Pasar, Pintu Sunyi, dan Arsip Waktu semuanya sudah
+  tayang publik dan lanjut berproduksi sepanjang Desember 2026; fokus
+  Meja Pikiran dan Berkas Warga, empat lain bergilir.
+- **Sistem produksi terkunci.** Aturan bersama dan pengecualian per niche
+  hidup di skill `vexy-produksi`; workflow-nya artifacts 00 sampai 05 satu
+  manifest, HyperFrames 0.10.82, render InstaBox.
+- **Fondasi gaya selesai.** Audit Vexy-Skills memetakan 62 gaya, seluruhnya
+  terporting ke pipa HyperFrames dan lolos uji asap; etalase di atas tetap
+  rujukan visual produksi. Catatan fase teknis era 10 Desember 2026 ada di
+  arsip bukti dan roadmap, bukan lagi status berjalan.
+- Keputusan terbit tiap episode tetap milik pemilik; metrik kanal tidak
+  diklaim di README ini.
 
 ## Bukti pengujian
 
