@@ -291,7 +291,6 @@ negatif dan pekerjaan yang terhenti:
 | [`docs/LAPORAN-AUDIT-VEXY-SKILLS.md`](docs/LAPORAN-AUDIT-VEXY-SKILLS.md) | Audit Fase 1 atas 62 gaya dan skill agen Vexy-Skills. |
 | [`docs/LAPORAN-ANALISIS-SUMBER-FUSI.md`](docs/LAPORAN-ANALISIS-SUMBER-FUSI.md) | Analisis 31 sumber skill fusi dan putusannya untuk Vexy. |
 | [`bukti/`](bukti/README.md) | Arsip bukti pengujian: catatan, log, frame perbandingan, audio, dan video hasil uji. |
-| [`uji-huashu/`](uji-huashu/output/交付说明.md) | Artefak uji penentu huashu-art-motion: tabel shot, spec adegan, catatan penyerahan, dan laporan QA. |
 | [`ROADMAP.md`](ROADMAP.md) | Roadmap lima fase beserta status mutakhir tiap fase. |
 
 ## Catatan reproduksi, atribusi, dan lisensi
